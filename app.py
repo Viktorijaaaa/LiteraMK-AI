@@ -1,68 +1,249 @@
-import streamlit as st # ni ovozmozuva kreiranje na web aplikacija
-from src.recommender import recommend_books # ja importira funkcijata za preporacuvanje na literaturni dela
+
+import streamlit as st
+import time
+import re
+from pathlib import Path
+
+from src.recommender import recommend_books
+from src.baseline_ranked import baseline_search
 
 
 # KONFIGURACIJA NA WEB APLIKACIJATA
 
 st.set_page_config(
-    page_title="LiteraMK-AI", # go odreduva naslovot na web stranicata
-    page_icon="📚", # ja odreduva ikonata na web stranicata
-    layout="wide" # ovozmozuva koristeње na pogolema shirina na ekranot
+    page_title="LiteraMK-AI",
+    page_icon="📚",
+    layout="wide"
 )
+
+
+# FUNKCIJA ZA VCHITUVANJE NA SEMANTICHKIOT MODEL
+
+@st.cache_resource
+def load_semantic_model():
+    from src.semantic_recommender import recommend_semantic
+    return recommend_semantic
 
 
 # NASLOV I OPIS NA APLIKACIJATA
 
-st.title("📚 LiteraMK-AI") # go prikazuva glavniot naslov na aplikacijata
+st.title("📚 LiteraMK-AI")
 
-st.subheader("Откриј ја македонската литература") # prikazuva podnaslov
+st.subheader("Откриј ја македонската литература")
 
 st.write(
     "Пронајди литературни дела според твоите интереси "
     "со помош на вештачка интелигенција."
-) # prikazuva kratok opis za namenata na aplikacijata
+)
+
+st.divider()
 
 
-# KORISNICKI VNES
+# KORISNICHKI VNES
 
 interests = st.text_input(
     "Внеси ги твоите интереси:",
     placeholder="Пример: љубов, семејство, традиција"
-) # kreira pole za vnesuvanje tekst i go zachuvuva vnesot vo promenlivata interests
+)
+
+
+# IZBOR NA METOD ZA PREPORACHUVANJE
+
+method = st.radio(
+    "Избери метод за препорачување:",
+    [
+        "Ranked Keyword Baseline",
+        "TF-IDF + Cosine Similarity",
+        "Semantic Embeddings"
+    ],
+    index=1
+)
+
+
+# OBJASNUVANJE NA IZBRANIOT METOD
+
+if method == "Ranked Keyword Baseline":
+
+    st.info(
+        "Препорачување литературни дела според "
+        "присуството на клучните зборови во текстот."
+    )
+
+elif method == "TF-IDF + Cosine Similarity":
+
+    st.info(
+        "Препорачување литературни дела според "
+        "важноста и сличноста на зборовите."
+    )
+
+else:
+
+    st.info(
+        "Препорачување литературни дела според "
+        "семантичката и контекстуалната сличност на текстот."
+    )
 
 
 # KOPCHE ZA DOBIVANJE PREPORAKI
 
-if st.button("Пронајди препораки"): # proveruva dali korisnikot go kliknal kopcheto
+if st.button("Пронајди препораки", type="primary"):
 
-    # VALIDACIJA NA KORISNICKIOT VNES
+    # Go normalizirame korisnichkiot vnes
+    query = interests.replace(",", " ").strip()
 
-    if not interests.strip(): # gi otstranuva praznite mesta i proveruva dali vnesot e prazen
+    # VALIDACIJA NA KORISNICHKIOT VNES
 
-        st.warning("Ве молиме внесете ги вашите интереси.") # prikazuva predupreduvanje dokolku nema validen vnes
+    if not query:
+
+        st.warning("Ве молиме внесете ги вашите интереси.")
+
+    elif not re.search(r"[А-Яа-яЃѓЅѕЈјЉљЊњЌќЏџ]", query):
+
+        st.warning(
+            "Ве молиме внесете интереси на македонски јазик."
+        )
+
+    elif (
+        method == "Semantic Embeddings"
+        and not Path(
+            "data/processed/book_embeddings.npy"
+        ).exists()
+    ):
+
+        st.warning(
+            "Семантичкиот модел сè уште не е подготвен. "
+            "Изберете друг метод."
+        )
 
     else:
 
-        # POVIKUVANJE NA AI ALGORITMOT
+        try:
 
-        recommendations = recommend_books(interests) # ja povikuva funkcijata i gi isprakja interesite na korisnikot do AI algoritmot
+            with st.spinner("Се обработува вашето барање..."):
+
+                # IZBOR NA SOODVETNA FUNKCIJA
+
+                if method == "Ranked Keyword Baseline":
+
+                    recommend_function = baseline_search
+
+                elif method == "TF-IDF + Cosine Similarity":
+
+                    recommend_function = recommend_books
+
+                else:
+
+                    recommend_function = load_semantic_model()
 
 
-        # PROVERKA NA REZULTATITE
+                # MERENJE NA VREMETO NA IZVRSHUVANJE
 
-        if recommendations.empty: # proveruva dali tabelata so preporaki e prazna
+                start = time.perf_counter()
 
-            st.info("Не се пронајдени релевантни препораки.") # prikazuva poraka dokolku nema soodvetni rezultati
+                recommendations = recommend_function(query)
 
-        else:
+                end = time.perf_counter()
 
-            # PRIKAZUVANJE NA PREPORAKITE
+                response_time = end - start
 
-            st.success("Успешно се пронајдени препораки!") # prikazuva poraka za uspesno pronajdeni rezultati
 
-            st.subheader("Препорачани литературни дела") # prikazuva naslov nad tabelata
+            # PROVERKA NA REZULTATITE
 
-            st.dataframe(
-                recommendations,
-                hide_index=True # go sokriva indeksot na redovite vo tabelata
-            ) # gi prikazuva preporačanite literaturni dela vo interaktivna tabela
+            if recommendations.empty:
+
+                st.info(
+                    "Не се пронајдени релевантни препораки."
+                )
+
+            else:
+
+                st.success("Успешно се генерирани препораки!")
+
+                # PRIKAZUVANJE NA OSNOVNI REZULTATI
+
+                col1, col2, col3 = st.columns(3)
+
+                col1.metric(
+                    "Број на препораки",
+                    len(recommendations)
+                )
+
+                col2.metric(
+                    "Време на обработка",
+                    f"{response_time:.4f} s"
+                )
+
+                col3.metric(
+                    "Избран метод",
+                    method
+                )
+
+                st.subheader("Препорачани литературни дела")
+
+                # Preimenuvanje na kolonite na makedonski
+
+                display_results = recommendations.rename(
+                    columns={
+                        "title": "Наслов",
+                        "author": "Автор",
+                        "genre": "Жанр",
+                        "similarity_score": "Резултат на сличност",
+                        "baseline_score": "Совпаднати зборови"
+                    }
+                )
+
+                # Zaokruzhuvanje na rezultatite
+
+                if "Резултат на сличност" in display_results.columns:
+
+                    display_results["Резултат на сличност"] = (
+                        display_results["Резултат на сличност"].round(4)
+                    )
+
+                # PRIKAZUVANJE NA TABELATA
+
+                st.dataframe(
+                    display_results,
+                    hide_index=True,
+                    use_container_width=True
+                )
+
+                # DOPOLNITELNO OBJASNUVANJE
+
+                if method == "Ranked Keyword Baseline":
+
+                    st.caption(
+                        "Резултатот го покажува бројот на "
+                        "совпаднати клучни зборови."
+                    )
+
+                else:
+
+                    st.caption(
+                        "Повисок резултат означува поголема "
+                        "сличност според избраниот модел. "
+                        "Резултатот не претставува процент на точност."
+                    )
+
+                if method == "Semantic Embeddings":
+
+                    st.caption(
+                        "Семантичките препораки се генерираат "
+                        "според трите најслични текстуални делови "
+                        "од секое литературно дело."
+                    )
+
+        except Exception:
+
+            st.error(
+                "Настана грешка при генерирањето на препораките."
+            )
+
+
+# DOPOLNITELNI INFORMACII ZA PROEKTOT
+
+st.divider()
+
+st.caption(
+    "LiteraMK-AI | AI Book Discovery & Recommendation System"
+)

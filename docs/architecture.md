@@ -1,98 +1,419 @@
-# LiteraMK-AI – System Architecture
+
+# System Architecture – LiteraMK-AI
 
 ## 1. Architecture Overview
 
-LiteraMK-AI follows a modular architecture that separates data preparation, text representation, recommendation generation, user interaction, and evaluation.
+LiteraMK-AI is a content-based recommendation system
+for discovering Macedonian literary works based on
+user interests.
 
-## 2. System Architecture Diagram
+The system uses a modular architecture in which data
+preprocessing, recommendation algorithms, evaluation,
+and the user interface are separated.
+
+The system consists of five main components:
+
+- Data Collection and Preprocessing
+- Text Representation
+- Recommendation Engine
+- Evaluation Module
+- Streamlit User Interface
+
+## 2. Overall System Architecture
 
 ```mermaid
 flowchart TD
-    A[Raw Dataset: TXT and Excel Files] --> B[Data Preprocessing]
-    B --> C[Processed Dataset: books.csv]
-    C --> D[TF-IDF Vectorization]
-    D --> E[Document Matrix: 123 x 10000]
+    A[Raw Literary Dataset] --> B[Data Preprocessing]
+    B --> C[Processed Books Dataset]
 
-    F[User Input via Streamlit] --> G[Input Validation]
-    G -->|Empty input| H[Display Warning]
-    G -->|Non-empty input| I[Query Vectorization]
-    D -.->|Fitted Vectorizer| I
+    C --> D[Ranked Keyword Baseline]
+    C --> E[TF-IDF Vectorization]
+    C --> F[Text Chunking]
 
-    E --> J[Cosine Similarity]
+    F --> G[Multilingual E5 Model]
+    G --> H[Stored Book Embeddings]
+
+    I[User Input] --> J[Input Validation]
+    J --> K[Method Selection]
+
+    K --> D
+    K --> E
+    K --> L[Semantic Recommender]
+
+    H --> L
+
+    D --> M[Ranked Recommendations]
+    E --> M
+    L --> M
+
+    M --> N[Top 5 Literary Works]
+    N --> O[Streamlit Interface]
+```
+
+## 3. Data Layer
+
+The original dataset contains literary texts and
+metadata about literary works.
+
+The preprocessing module combines the available
+metadata with the corresponding literary texts.
+
+The processed dataset contains 123 literary works.
+
+Main dataset fields:
+
+| Field | Description |
+|---|---|
+| code | Literary work identifier |
+| title | Title of the literary work |
+| author | Author name |
+| genre | Literary genre |
+| year | Publication year |
+| text | Processed literary text |
+| word_count | Number of words |
+| source_files | Original source files |
+
+The processed dataset is stored locally in:
+
+`data/processed/books.csv`
+
+## 4. Ranked Keyword Baseline
+
+The baseline provides a simple reference method
+for evaluating the AI recommendation methods.
+
+The system separates the query into unique keywords
+and checks whether each keyword appears in the
+literary text.
+
+Each matching keyword increases the book score by one.
+
+The books are ranked according to their matching scores.
+
+```mermaid
+flowchart TD
+    A[User Query] --> B[Extract Unique Keywords]
+    B --> C[Search Literary Texts]
+    C --> D[Count Matching Keywords]
+    D --> E[Rank Books]
+    E --> F[Top 5 Recommendations]
+```
+
+Implementation:
+
+`src/baseline_ranked.py`
+
+## 5. TF-IDF Recommendation Architecture
+
+TF-IDF converts literary texts into numerical vectors
+based on word frequency and word importance.
+
+The current TF-IDF matrix contains:
+
+- 123 literary works
+- 10,000 features
+
+Matrix shape:
+
+`123 x 10000`
+
+The user query is transformed using the same
+TF-IDF vectorizer.
+
+Cosine similarity is used to compare the query vector
+with the book vectors.
+
+```mermaid
+flowchart TD
+    A[Processed Books] --> B[TF-IDF Vectorizer]
+    B --> C[Book TF-IDF Matrix]
+
+    D[User Query] --> E[Query TF-IDF Vector]
+
+    C --> F[Cosine Similarity]
+    E --> F
+
+    F --> G[Filter Positive Scores]
+    G --> H[Rank Books]
+    H --> I[Top 5 Recommendations]
+```
+
+Implementation:
+
+`src/recommender.py`
+
+## 6. Semantic Embedding Architecture
+
+The semantic recommendation method uses the
+pretrained multilingual language model:
+
+`intfloat/multilingual-e5-small`
+
+The model converts text into 384-dimensional
+numerical vectors.
+
+The model is used without additional training
+or fine-tuning.
+
+### 6.1 Offline Processing
+
+Complete literary works are divided into smaller
+overlapping text chunks.
+
+| Parameter | Value |
+|---|---:|
+| Literary works | 123 |
+| Chunk size | 150 words |
+| Chunk overlap | 30 words |
+| Total chunks | 48,941 |
+| Embedding dimensions | 384 |
+| Model token limit | 512 |
+| Embedding generation time | 88.65 minutes |
+
+```mermaid
+flowchart TD
+    A[Processed Books] --> B[Text Chunking]
+    B --> C[48941 Text Chunks]
+    C --> D[Multilingual E5 Model]
+    D --> E[384-Dimensional Embeddings]
+    E --> F[Local Embedding Storage]
+```
+
+Generated embedding matrix:
+
+`48941 x 384`
+
+The embeddings are stored locally in:
+
+`data/processed/book_embeddings.npy`
+
+The corresponding text chunks are stored in:
+
+`data/processed/book_chunks.csv`
+
+Implementation:
+
+- `src/prepare_chunks.py`
+- `src/benchmark_embeddings.py`
+- `src/build_embeddings.py`
+
+### 6.2 Online Recommendation Process
+
+When the user submits a query, the pretrained model
+generates a normalized query embedding.
+
+The query embedding is compared with the stored
+chunk embeddings.
+
+Because the embeddings are normalized, their dot
+product is equivalent to cosine similarity.
+
+For each literary work, the three highest-scoring
+chunks are selected.
+
+Their average similarity is used as the final
+book score.
+
+The five highest-ranked literary works are returned.
+
+```mermaid
+flowchart TD
+    A[User Query] --> B[Multilingual E5 Model]
+    B --> C[Query Embedding]
+
+    D[Stored Chunk Embeddings] --> E[Cosine Similarity]
+    C --> E
+
+    E --> F[Group Chunks by Book]
+    F --> G[Select Top 3 Chunks]
+    G --> H[Calculate Average Similarity]
+    H --> I[Rank Literary Works]
+    I --> J[Top 5 Recommendations]
+```
+
+Implementation:
+
+`src/semantic_recommender.py`
+
+## 7. Mathematical Models
+
+### 7.1 Keyword Matching Score
+
+The baseline score is calculated as the number
+of unique query keywords found in a literary work.
+
+Each matching keyword contributes one point.
+
+### 7.2 TF-IDF
+
+TF-IDF combines term frequency and inverse
+document frequency.
+
+A simplified representation is:
+
+TF-IDF(t,d) = TF(t,d) * IDF(t)
+
+The implementation uses the scikit-learn
+TfidfVectorizer with a maximum of 10,000 features.
+
+### 7.3 Cosine Similarity
+
+Cosine similarity measures the similarity between
+two numerical vectors.
+
+cosine(q,d) = (q dot d) / (||q|| * ||d||)
+
+Where:
+
+- q is the query vector.
+- d is the document or chunk vector.
+- ||q|| and ||d|| are the vector magnitudes.
+
+### 7.4 Semantic Book Score
+
+The final semantic book score is calculated as
+the average similarity of its three highest-scoring
+text chunks.
+
+Book Score = (s1 + s2 + s3) / 3
+
+Where s1, s2, and s3 are the three highest
+chunk similarity scores.
+
+This aggregation method is a design choice
+that requires further experimental evaluation.
+
+## 8. User Interface Layer
+
+The application uses Streamlit to provide an
+interactive user interface.
+
+The interface allows users to:
+
+- Enter interests in Macedonian.
+- Select one of three recommendation methods.
+- Generate literary recommendations.
+- View titles, authors, and genres.
+- View matching or similarity scores.
+- View recommendation count and response time.
+- Receive input validation warnings.
+
+Implementation:
+
+`app.py`
+
+## 9. Input Validation
+
+The application checks whether the query is empty
+or contains Cyrillic characters.
+
+```mermaid
+flowchart TD
+    A[User Input] --> B{Empty Input?}
+
+    B -->|Yes| C[Display Warning]
+    B -->|No| D{Contains Cyrillic?}
+
+    D -->|No| E[Display Language Warning]
+    D -->|Yes| F[Selected Recommendation Method]
+
+    F --> G[Display Results]
+```
+
+The current validation does not determine whether
+the Cyrillic input is meaningful.
+
+This limitation was identified during functional
+testing and requires further improvement.
+
+## 10. Evaluation Architecture
+
+The evaluation module compares the three
+recommendation methods using the same test queries.
+
+```mermaid
+flowchart TD
+    A[Test Queries] --> B[Ranked Baseline]
+    A --> C[TF-IDF]
+    A --> D[Semantic Embeddings]
+
+    B --> E[Collect Recommendations]
+    C --> E
+    D --> E
+
+    E --> F[Preliminary Relevance Assessment]
+    E --> G[Response Time]
+    E --> H[Recommendation Overlap]
+
+    F --> I[Precision at 5]
+    G --> J[Evaluation Results]
+    H --> J
     I --> J
-
-    J --> K[Filter Positive Similarity Scores]
-    K --> L{Matching Results?}
-
-    L -->|No| M[Display No Results Message]
-    L -->|Yes| N[Rank Results and Select Top 5]
-    N --> O[Display Literary Recommendations]
 ```
 
-## 3. System Components
+Evaluation scripts:
 
-| Component | Implementation | Responsibility |
-|---|---|---|
-| Data Inspection | inspect_data.py, inspect_text.py | Examine original data |
-| Data Preprocessing | prepare_data.py | Clean and combine data |
-| Data Validation | validate_data.py | Verify dataset structure |
-| Baseline Model | baseline.py | Basic keyword search |
-| Recommendation Model | recommender.py | TF-IDF and Cosine Similarity |
-| User Interface | app.py | User input and recommendation display |
-| Evaluation | evaluate.py | Generate evaluation results |
-| Relevance Review | review_relevance.py | Extract text excerpts for review |
-| Performance Metrics | calculate_metrics.py | Calculate Precision@5 |
+- `src/compare_all_models.py`
+- `src/review_semantic.py`
+- `src/calculate_all_metrics.py`
+- `src/test_paraphrased_queries.py`
+- `src/calculate_paraphrased_metrics.py`
 
-## 4. Recommendation Workflow
+Evaluation results are stored in the `tests` directory.
 
-1. Load the processed literary dataset.
-2. Fit the TF-IDF vectorizer using literary texts.
-3. Generate the document matrix.
-4. Receive thematic keywords from the user.
-5. Validate and normalize the user input.
-6. Transform the query using the fitted TF-IDF vectorizer.
-7. Calculate Cosine Similarity between the query and documents.
-8. Remove results with zero similarity.
-9. Rank the remaining results in descending order.
-10. Display up to five literary recommendations.
+## 11. Technologies
 
-## 5. Input Validation and Error Handling
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Pandas | Dataset processing |
+| NumPy | Numerical vector operations |
+| Scikit-learn | TF-IDF and cosine similarity |
+| Sentence Transformers | Semantic text embeddings |
+| PyTorch | Pretrained model execution |
+| Streamlit | Interactive user interface |
+| Git | Version control |
+| GitHub | Source code repository |
+| VS Code | Development environment |
 
-- Empty input: Display a warning message.
-- Unknown keywords: Display a no-results message.
-- Valid input: Generate ranked recommendations.
-- Uppercase input: Normalize to lowercase before processing.
+## 12. Architecture Design Decisions
 
-## 6. Evaluation Workflow
+The modular architecture separates the
+recommendation algorithms from the user interface.
 
-The evaluation process is performed separately from the user interface.
+Offline embedding generation reduces the amount
+of processing required during user interaction.
 
-```mermaid
-flowchart TD
-    A[Evaluation Queries CSV] --> B[Recommendation Model]
-    B --> C[Top 5 Results per Query]
-    C --> D[Evaluation Results CSV]
-    D --> E[AI-Assisted Relevance Review]
-    E --> F[Binary Relevance Labels]
-    F --> G[Precision at 5 Calculation]
-    G --> H[Evaluation Results and Documentation]
-```
+The three recommendation methods are maintained
+separately to support comparative evaluation.
 
-Five thematic queries were used to generate 25 recommendations.
+The current prototype operates locally and does
+not require a separate database server or user
+authentication system.
 
-Under the selected AI-assisted relevance criteria, 24 recommendations were classified as relevant, producing an average Precision@5 of 96%.
+The raw dataset and generated embeddings are
+stored locally and excluded from the public
+repository because dataset usage rights require
+further verification.
 
-The relevance labels require independent human verification.
+## 13. Current Architecture Limitations
 
-## 7. Current Architecture Limitations
+- Limited input validation.
+- No calibrated semantic similarity threshold.
+- No individual user profiles.
+- Limited dataset size.
+- Unverified language and licensing information.
+- No independent human relevance evaluation.
+- No verified public deployment.
 
-- The application runs locally.
-- The system does not use a database server.
-- The model relies on lexical rather than semantic similarity.
-- User profiles and personalized learning are not implemented.
-- Public deployment and security testing remain unverified.
-- Independent relevance assessment has not yet been conducted.
+## 14. Conclusion
 
-## 8. Conclusion
+LiteraMK-AI uses a modular architecture that
+integrates keyword matching, TF-IDF, semantic
+embeddings, evaluation, and an interactive
+user interface.
 
-The modular architecture provides a functional foundation for Macedonian literary recommendations and supports future improvements in data processing, recommendation quality, evaluation, and user interaction.
+The architecture supports comparison between
+different recommendation approaches and allows
+future improvements without redesigning the
+entire system.

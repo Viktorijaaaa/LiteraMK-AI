@@ -1,114 +1,178 @@
-# LiteraMK-AI – Error Analysis
+# Error Analysis – LiteraMK-AI
 
-## 1. Objective
+## 1. Purpose
 
-The objective of error analysis is to identify incorrect or less relevant recommendations, understand their potential causes, and identify opportunities for improving the recommendation system.
+The purpose of error analysis is to identify incorrect recommendations, technical problems, algorithm limitations, and unexpected system behavior.
 
-## 2. Identified Error
+This analysis helps identify areas where the recommendation system can be improved.
 
-During the initial evaluation, 24 out of 25 recommendations were classified as relevant under the selected relevance criteria.
+## 2. Ranked Keyword Baseline Limitations
 
-One recommendation was classified as not relevant.
+The keyword baseline ranks literary works according to the number of matching keywords.
 
-| Parameter | Value |
-|---|---|
-| User Query | природа живот среќа |
-| Recommended Work | Кодот на македонската книжевна историја |
-| Author | Митрев Димитар |
-| Genre | Проза |
-| Recommendation Rank | 5 |
-| Similarity Score | 0.0114759 |
-| Relevance Label | 0 |
+### Identified Problems
 
-The literary work primarily focuses on Macedonian literary history, cultural development, and historical analysis rather than the requested thematic interests.
+- It does not understand the meaning of words.
+- It cannot recognize synonyms without direct word matches.
+- Longer books may contain more matching keywords.
+- A matching word does not necessarily represent the main theme of a book.
+- Multiple books can receive the same matching score.
 
-## 3. Analysis of the Error
+### Possible Improvements
 
-The text review script identified the following keyword occurrences:
+- Introduce Macedonian stop-word removal.
+- Improve word matching and text preprocessing.
+- Apply more advanced ranking techniques.
 
-| Keyword | Number of Matches |
-|---|---:|
-| природа | 14 |
-| живот | 295 |
-| среќа | 11 |
+## 3. TF-IDF Limitations
 
-Although these character sequences appear in the literary work, their presence does not necessarily indicate thematic relevance.
+TF-IDF identifies important words and compares textual representations using cosine similarity.
 
-For example, the word "живот" appears in discussions about historical figures and the cultural life of different communities.
+### Identified Problems
 
-The word "природа" appears in literary analysis and descriptions of human characteristics.
+- The method depends on vocabulary overlap.
+- Words with similar meanings may have different numerical representations.
+- Different grammatical forms can affect matching.
+- Representing an entire book with one vector may reduce the importance of specific themes.
 
-The review script also identified words such as "среќаваат" and "среќавања" when searching for "среќа". These words have different meanings.
+### Possible Improvements
 
-This last issue is a limitation of the substring-based review script and does not establish that the TF-IDF model matched these words as equivalent terms.
+- Introduce Macedonian lemmatization.
+- Investigate character n-grams.
+- Explore semantic text representations.
 
-## 4. Potential Causes
+Semantic embeddings were introduced as an additional recommendation method to investigate these limitations.
 
-The incorrect recommendation may be related to the following limitations:
+## 4. Semantic Embedding Limitations
 
-### 4.1 Lexical Similarity
+The semantic model uses pretrained multilingual text representations to identify contextual similarities.
 
-TF-IDF measures the importance of words based on their occurrence in documents. It does not directly understand the meaning or thematic context of literary works.
+### Identified Problems
 
-### 4.2 Contextual Ambiguity
+- The model can generate recommendations for meaningless input.
+- High similarity scores do not guarantee relevant recommendations.
+- The model was not specifically trained or fine-tuned for Macedonian literature in this project.
+- Longer books may have more opportunities to contain highly similar chunks.
+- Overlapping chunks may contain repeated information.
+- The three highest-scoring chunks may not represent the main theme of an entire book.
 
-The same word may appear in different contexts and express different meanings.
+### Possible Improvements
 
-### 4.3 Macedonian Language Morphology
-
-The current implementation does not use Macedonian-specific stemming or lemmatization. Consequently, different grammatical forms of the same word may be treated as separate terms.
-
-### 4.4 General Keywords
-
-Broad keywords such as "живот" may occur in many literary works regardless of their primary themes.
-
-### 4.5 Limited Semantic Understanding
-
-The current recommendation model cannot reliably distinguish between a central literary theme and a word mentioned in an unrelated context.
-
-## 5. Expected vs. Actual Results
-
-| Evaluation Aspect | Expected Result | Actual Result |
-|---|---|---|
-| Valid thematic queries | Return ranked recommendations | Achieved |
-| Number of recommendations | Return up to five matching works | Five returned for each evaluation query |
-| Recommendation relevance | Return thematically relevant works | 24 out of 25 classified as relevant |
-| Empty input | Return no recommendations | Achieved |
-| Unknown keywords | Return no matching recommendations | Achieved |
-| Response time | Provide recommendations without noticeable delay | Average of 0.0456 seconds |
-| Semantic understanding | Recognize thematic relationships | Partially achieved through lexical similarity |
-
-These expected behaviors are qualitative evaluation expectations rather than previously established quantitative performance targets.
-
-## 6. Proposed Improvements
-
-The following improvements could reduce similar errors in future versions:
-
-- Introduce Macedonian-specific stemming or lemmatization.
-- Improve text preprocessing.
-- Investigate Macedonian stop-word filtering.
-- Introduce thematic metadata and literary descriptions.
-- Explore semantic similarity using multilingual language models.
+- Investigate a calibrated similarity threshold.
+- Improve query validation.
+- Compare different chunk sizes and aggregation methods.
 - Expand the evaluation dataset.
-- Collect independent human relevance assessments.
-- Investigate similarity thresholds for filtering weak recommendations.
+- Conduct independent human relevance assessment.
 
-These improvements are proposed for future development and have not yet been implemented.
+## 5. Incorrect Recommendation Examples
 
-## 7. Evaluation Limitations
+During the comparative evaluation, each method returned one recommendation that was provisionally classified as irrelevant.
 
-The identified error was determined through AI-assisted analysis of selected text excerpts.
+| Method | Query | Literary Work | Identified Problem |
+|---|---|---|---|
+| Baseline | природа живот среќа | Калеш Анѓа | Keyword matches did not demonstrate sufficient thematic relevance in the reviewed excerpts. |
+| TF-IDF | природа живот среќа | Кодот на македонската книжевна историја | The reviewed content mainly focused on literary history rather than the requested themes. |
+| Semantic | слобода татковина | Раскази за деца | The reviewed excerpts did not demonstrate a sufficiently strong connection to the requested themes. |
 
-The evaluation was conducted using only five queries and a broad binary relevance criterion.
+These classifications are preliminary and were assigned with AI assistance. Independent human verification is required.
 
-Recommendations classified as relevant may still contain weaknesses or match only part of the user's requested interests.
+## 6. Unexpected Input Analysis
 
-Therefore, the identified error should not be interpreted as the only possible error in the recommendation system.
+### Test Case
 
-## 8. Conclusion
+**Input:** жњшџфжњш
 
-The error analysis demonstrates that TF-IDF and Cosine Similarity provide a useful initial approach to Macedonian literary recommendations.
+**Selected method:** Semantic Embeddings
 
-However, lexical similarity does not always correspond to thematic relevance.
+**Expected result:** The system should reject meaningless input or display an appropriate warning.
 
-The identified limitations provide a foundation for future improvements in Macedonian language processing, semantic understanding, and recommendation quality.
+**Actual result:** The system returned five recommendations.
+
+**Response time:** 0.0986 seconds.
+
+**Highest similarity score:** 0.8623.
+
+**Test status:** FAIL.
+
+### Cause
+
+The current input validation checks whether the input contains Cyrillic characters.
+
+It does not determine whether the entered text contains meaningful Macedonian words.
+
+The semantic model converts the input into a numerical vector and returns the highest-ranked literary works without applying a minimum relevance threshold.
+
+### Proposed Solution
+
+Future improvements should include better input validation and an experimentally calibrated similarity threshold.
+
+A threshold should not be selected arbitrarily because even meaningless input can receive relatively high similarity scores.
+
+## 7. Technical Problems and Solutions
+
+| Problem | Cause | Implemented Solution | Status |
+|---|---|---|---|
+| PyTorch installation timeout | Network download timeout | Increased timeout and retry settings | Resolved |
+| Long literary texts | Model input limit of 512 tokens | Text chunking with overlapping sections | Resolved for current dataset |
+| Slow embedding generation | Processing 48,941 text chunks on CPU | Offline generation and local storage | Resolved |
+| Repeated model loading | Model initialization overhead | Streamlit resource caching for the semantic model | Implemented |
+| Meaningless Cyrillic input | Limited input validation | Improved validation planned | Unresolved |
+
+## 8. Embedding Generation Performance
+
+The initial benchmark used 100 text chunks.
+
+The estimated total embedding generation time was approximately 51.51 minutes.
+
+The actual embedding generation time was 88.65 minutes.
+
+The difference demonstrates that a small benchmark does not always accurately predict the processing time of a complete dataset.
+
+The generated embeddings are stored locally and reused during recommendation generation.
+
+## 9. Dataset Limitations
+
+The current dataset contains 123 literary works.
+
+The following limitations were identified:
+
+- Limited dataset size.
+- Unequal representation of literary genres.
+- Unverified dataset licensing and usage rights.
+- Some literary works have non-Macedonian titles.
+- The language of all literary texts has not been independently verified.
+
+The presence of non-Macedonian titles does not necessarily mean that the works are outside Macedonian literature. Their language and relationship to the project scope require further investigation.
+
+## 10. Evaluation Limitations
+
+All three recommendation methods achieved a preliminary Average Precision@5 of 96%.
+
+However, these results must be interpreted carefully because:
+
+- Only five original queries were evaluated for relevance.
+- Relevance labels were assigned with AI assistance.
+- Different excerpt selection methods were used.
+- Independent human assessment has not been completed.
+- Recommendation overlap does not measure recommendation relevance.
+- Similarity scores are not calibrated probabilities.
+
+## 11. Error Analysis Evidence
+
+Relevant screenshots include:
+
+- `21_final_model_comparison.png`
+- `23_paraphrased_query_metrics.png`
+- `28_empty_input_validation.png`
+- `29_invalid_input_validation.png`
+- `30_unexpected_input_limitation.png`
+
+The experimental results are also stored in the `tests` directory.
+
+## 12. Conclusion
+
+The error analysis demonstrates that the current prototype successfully generates recommendations using three different methods.
+
+However, meaningful input validation, recommendation relevance, dataset verification, and semantic similarity calibration require further improvement.
+
+Identifying and documenting these limitations is an important part of developing a reliable AI recommendation system.

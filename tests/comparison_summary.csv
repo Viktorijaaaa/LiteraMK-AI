@@ -1,0 +1,3 @@
+﻿model,total_recommendations,relevant_recommendations,average_precision_at_5,average_response_time
+Baseline,25,24,0.96,0.1070646999985911
+TF-IDF,25,24,0.96,0.03730485999840312

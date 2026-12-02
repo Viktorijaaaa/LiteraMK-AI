@@ -1,390 +1,364 @@
+
 # LiteraMK-AI
 
-## Macedonian Literature Recommendation System Based on Thematic Interests
+## AI Book Discovery and Recommendation System
 
-**University:** South East European University (SEEU)  
-**Faculty:** Faculty of Contemporary Sciences and Technologies  
-**Study Program:** Computer Science  
-**Course:** Introduction to Artificial Intelligence  
-**Student:** Viktorija Ilievska  
-**Academic Year:** 2026/2027
+LiteraMK-AI is a content-based recommendation system
+designed to help readers discover Macedonian literary
+works based on their interests, moods, and themes.
 
----
+The project was developed for the Introduction to
+Artificial Intelligence course at South East European
+University (SEEU).
 
-## 1. Project Overview
+## Project Objectives
 
-LiteraMK-AI is an artificial intelligence-based recommendation system designed to help users discover Macedonian literary works according to their thematic interests.
+- Help readers discover Macedonian literature.
+- Recommend literary works based on user interests.
+- Compare different recommendation algorithms.
+- Investigate semantic similarities between texts.
+- Provide a simple and interactive user interface.
+- Evaluate recommendation quality and performance.
 
-The system allows users to enter keywords describing their preferred literary themes and generates a ranked list of relevant Macedonian literary works.
+## Recommendation Methods
 
-The recommendation approach is based on Natural Language Processing (NLP), TF-IDF vectorization, and Cosine Similarity.
+### 1. Ranked Keyword Baseline
 
-## 2. Problem Statement
+Ranks literary works according to the number of
+matching query keywords.
 
-Finding literary works that match specific thematic interests can be challenging, especially when available search systems primarily rely on titles, authors, or genres.
+This method provides a simple reference for
+comparative evaluation.
 
-LiteraMK-AI addresses this problem by analyzing the textual content of Macedonian literary works and recommending works based on their lexical similarity to user-defined thematic keywords.
+### 2. TF-IDF and Cosine Similarity
 
-## 3. Project Objectives
+Transforms literary texts into numerical vectors
+based on word importance.
 
-- Develop a content-based recommendation system for Macedonian literature.
-- Prepare and validate a structured literary dataset.
-- Implement a baseline keyword search method.
-- Apply TF-IDF for numerical text representation.
-- Use Cosine Similarity to calculate relevance scores.
-- Generate ranked literary recommendations.
-- Develop an interactive and user-friendly interface.
-- Evaluate recommendation relevance and response time.
-- Document system limitations and responsible AI considerations.
+Cosine similarity is used to compare the user query
+with the literary works.
 
-## 4. Technologies Used
+### 3. Semantic Embeddings
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| Pandas | Data processing and analysis |
-| Scikit-learn | TF-IDF and Cosine Similarity |
-| Streamlit | Interactive user interface |
-| Regular Expressions | Text cleaning and keyword inspection |
-| CSV | Structured data storage |
-| Visual Studio Code | Development environment |
-| Python Virtual Environment | Dependency management |
+Uses the pretrained multilingual model
+`intfloat/multilingual-e5-small`.
 
-## 5. Dataset
+The model converts text into 384-dimensional vectors
+and compares learned textual representations.
 
-The original dataset consists of Macedonian literary text files and an Excel metadata file containing information about literary works.
+Literary texts are divided into overlapping chunks.
+The final book score is calculated using the average
+similarity of the three highest-scoring chunks.
 
-Following data inspection, preprocessing, metadata matching, and validation, the processed dataset contains 123 literary works.
+No additional model training was performed.
 
-### Dataset Statistics
+## Dataset
 
 | Parameter | Value |
 |---|---:|
-| Original metadata records | 134 |
-| Original text files | 128 |
-| Processed literary works | 123 |
-| Dataset columns | 8 |
-| Total word count | 5,869,232 |
-| Missing values | 0 |
-| Duplicate codes | 0 |
-| Empty texts | 0 |
+| Literary works | 123 |
+| Total words | 5,869,232 |
+| TF-IDF features | 10,000 |
+| Text chunks | 48,941 |
+| Chunk size | 150 words |
+| Chunk overlap | 30 words |
+| Embedding dimensions | 384 |
+| Model token limit | 512 |
+| Embedding generation time | 88.65 minutes |
 
-### Genre Distribution
+The dataset contains literary texts and metadata,
+including titles, authors, genres, and publication years.
 
-| Genre | Number of Works |
-|---|---:|
-| Poetry | 57 |
-| Prose | 54 |
-| Drama | 8 |
-| Literary Criticism | 3 |
-| Prose / Poetry | 1 |
-| **Total** | **123** |
+Raw literary texts, processed datasets, and generated
+embeddings are not included in the public repository
+because their redistribution rights require verification.
 
-### Dataset Attributes
+## System Architecture
 
-- `code` – Unique literary work identifier.
-- `title` – Title of the literary work.
-- `author` – Author of the literary work.
-- `genre` – Literary genre.
-- `year` – Publication year.
-- `text` – Processed literary text.
-- `word_count` – Number of words.
-- `source_files` – Associated original text files.
+```mermaid
+flowchart TD
+    A[Literary Dataset] --> B[Data Preprocessing]
+    B --> C[Processed Books]
 
-## 6. Data Preprocessing
+    C --> D[Keyword Baseline]
+    C --> E[TF-IDF]
+    C --> F[Text Chunking]
+    F --> G[Multilingual E5 Model]
+    G --> H[Stored Embeddings]
 
-The preprocessing process includes:
+    I[User Query] --> J[Input Validation]
+    J --> K[Method Selection]
 
-1. Inspection of the original metadata and text files.
-2. Matching literary texts with their corresponding metadata.
-3. Exclusion of records without reliable text matches.
-4. Conversion of text to lowercase.
-5. Removal of unnecessary whitespace.
-6. Calculation of word counts.
-7. Export of the processed dataset to CSV.
-8. Validation of the generated dataset.
+    K --> D
+    K --> E
+    K --> L[Semantic Recommender]
 
-The processed dataset is stored in `data/processed/books.csv`.
+    H --> L
 
-## 7. Recommendation Methodology
+    D --> M[Ranked Recommendations]
+    E --> M
+    L --> M
 
-### 7.1 Baseline Keyword Search
+    M --> N[Streamlit Interface]
+```
 
-The baseline model searches literary texts for a user-defined keyword.
+## Technologies
 
-For example, searching for the Macedonian keyword "љубов" returns 92 matching literary works.
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Sentence Transformers
+- PyTorch
+- Streamlit
+- Git and GitHub
+- Visual Studio Code
 
-This approach provides a simple reference method for text retrieval.
+## User Interface
 
-### 7.2 TF-IDF Vectorization
+The Streamlit application allows users to:
 
-Term Frequency–Inverse Document Frequency (TF-IDF) converts textual documents into numerical vectors based on word frequency and importance across the dataset.
+- Enter interests in Macedonian.
+- Select a recommendation method.
+- View up to five recommended literary works.
+- View titles, authors, and genres.
+- View matching and similarity scores.
+- View processing time.
+- Receive input validation warnings.
 
-The current implementation uses a maximum vocabulary size of 10,000 features.
+Example query:
 
-The generated TF-IDF matrix has the following dimensions:
+`љубов семејство традиција`
 
-- Number of documents: 123
-- Number of features: 10,000
-- Matrix shape: (123, 10000)
+Example paraphrased query:
 
-### 7.3 Cosine Similarity
+`независност и припадност кон родната земја`
 
-Cosine Similarity measures the directional similarity between the user query vector and the literary document vectors.
+## Experimental Results
 
-Each literary work receives a similarity score.
+### Comparative Evaluation
 
-Works with positive similarity scores are ranked in descending order, and the five highest-ranked results are returned.
+| Metric | Baseline | TF-IDF | Semantic |
+|---|---:|---:|---:|
+| Relevant recommendations | 24/25 | 24/25 | 24/25 |
+| Preliminary Precision@5 | 96% | 96% | 96% |
+| Average response time | 0.103785 s | 0.037098 s | 0.058774 s |
+| Paraphrased response time | 0.219688 s | 0.036835 s | 0.055130 s |
+| Average Overlap@5 | 12% | 16% | 24% |
 
-### 7.4 Recommendation Workflow
+TF-IDF achieved the fastest average response time.
 
-1. Load the processed literary dataset.
-2. Fit the TF-IDF vectorizer.
-3. Generate document vectors.
-4. Receive thematic keywords from the user.
-5. Transform the query into a numerical vector.
-6. Calculate Cosine Similarity.
-7. Filter results with zero similarity.
-8. Rank matching literary works.
-9. Display up to five recommendations.
+Semantic Embeddings achieved the highest average
+recommendation overlap in the paraphrased query
+experiment.
 
-## 8. Application Features
+Relevance labels are preliminary and were assigned
+with AI assistance based on selected text excerpts.
 
-- Macedonian-language thematic keyword input.
-- Support for multiple keywords.
-- Case-insensitive input processing.
-- Content-based literary recommendations.
-- Ranked recommendation results.
-- Display of titles, authors, genres, and similarity scores.
-- Empty input handling.
-- Unknown keyword handling.
-- Interactive Streamlit interface.
+Recommendation overlap measures consistency,
+not recommendation relevance.
 
+Response times exclude initial model loading and
+offline embedding generation.
+
+### Functional Testing
+
+| Test | Status |
+|---|---|
+| Ranked Keyword Baseline | PASS |
+| TF-IDF | PASS |
+| Semantic Embeddings | PASS |
+| Paraphrased Query | PASS |
+| Empty Input | PASS |
+| Invalid Input | PASS |
+| Meaningless Cyrillic Input | FAIL |
+
+Total tests: 7
+
+Passed tests: 6
+
+Failed tests: 1
+
+Functional test pass rate: 85.71%
+
+## Project Structure
+
+```text
 LiteraMK-AI/
-│
 ├── data/
 │   ├── raw/
 │   └── processed/
-│       └── books.csv
-│
 ├── docs/
 │   ├── evidence/
-│   ├── ai_usage_log.md
 │   ├── architecture.md
 │   ├── data_card.md
 │   ├── decision_log.md
 │   ├── error_analysis.md
 │   ├── evaluation.md
 │   ├── responsible_ai.md
-│   └── source_list.md
-│
+│   ├── ai_usage_log.md
+│   ├── source_list.md
+│   └── week_7_progress.md
 ├── src/
-│   ├── baseline.py
-│   ├── calculate_metrics.py
-│   ├── evaluate.py
-│   ├── inspect_data.py
-│   ├── inspect_text.py
 │   ├── prepare_data.py
+│   ├── validate_data.py
+│   ├── baseline.py
+│   ├── baseline_ranked.py
 │   ├── recommender.py
-│   ├── review_relevance.py
-│   └── validate_data.py
-│
+│   ├── test_semantic.py
+│   ├── prepare_chunks.py
+│   ├── benchmark_embeddings.py
+│   ├── build_embeddings.py
+│   ├── semantic_recommender.py
+│   ├── compare_all_models.py
+│   ├── review_semantic.py
+│   ├── calculate_all_metrics.py
+│   ├── test_paraphrased_queries.py
+│   └── calculate_paraphrased_metrics.py
 ├── tests/
-│   ├── evaluation_queries.csv
-│   └── evaluation_results.csv
-│
-├── .gitignore
 ├── app.py
-├── README.md
-└── requirements.txt
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
 
+The structure shows the main project files.
+Additional development and evaluation scripts
+are available in the source directory.
 
-## 10. Installation and Execution
+## Installation
 
-### 10.1 Create a Virtual Environment
+Clone the repository:
 
-Open a terminal in the project directory.
+```bash
+git clone https://github.com/Viktorijaaaa/LiteraMK-AI.git
+cd LiteraMK-AI
+```
 
-```powershell
+Create a virtual environment:
+
+```bash
 python -m venv .venv
 ```
 
-Activate the virtual environment on Windows:
+Activate the environment on Windows:
 
-```powershell
-.\.venv\Scripts\Activate.ps1
+```bash
+.venv\Scripts\activate
 ```
 
-### 10.2 Install Required Libraries
+Install the required libraries:
 
-```powershell
-pip install pandas scikit-learn streamlit xlrd
+```bash
+python -m pip install -r requirements.txt
 ```
 
-### 10.3 Prepare the Dataset
+## Dataset Preparation
 
-If the processed dataset is unavailable, the original dataset files must first be placed in the appropriate raw data directory.
+The original dataset must be obtained separately
+with appropriate usage permissions.
 
-Run:
+Place the original dataset in `data/raw/`.
 
-```powershell
+Prepare and validate the dataset:
+
+```bash
 python src/prepare_data.py
-```
-
-### 10.4 Validate the Dataset
-
-```powershell
 python src/validate_data.py
 ```
 
-### 10.5 Run the Baseline Model
+Generate text chunks:
 
-```powershell
-python src/baseline.py
+```bash
+python src/prepare_chunks.py
 ```
 
-### 10.6 Run the Recommendation Model
+Generate semantic embeddings:
 
-```powershell
-python src/recommender.py
+```bash
+python src/build_embeddings.py
 ```
 
-### 10.7 Launch the Streamlit Application
+Embedding generation is an offline operation and
+may require significant processing time.
 
-```powershell
-streamlit run app.py
+It does not need to be repeated for every query.
+
+## Running the Application
+
+After preparing the required local dataset and
+embeddings, run:
+
+```bash
+python -m streamlit run app.py
 ```
 
-The application will open in the default web browser.
+The application opens in the local web browser.
 
-## 11. Example User Queries
+## Documentation
 
-Users can enter thematic keywords such as:
-
-- љубов семејство традиција
-- војна историја Македонија
-- природа живот среќа
-- пријателство детство
-- слобода татковина
-
-The system generates up to five ranked literary recommendations based on the entered keywords.
-
-## 12. Evaluation Results
-
-The initial evaluation was conducted using five thematic queries and 25 recommendations.
-
-Precision@5 was selected as the primary recommendation relevance metric.
-
-| Evaluation Query | Precision@5 |
-|---|---:|
-| љубов семејство традиција | 100% |
-| војна историја Македонија | 100% |
-| природа живот среќа | 80% |
-| пријателство детство | 100% |
-| слобода татковина | 100% |
-| **Average Precision@5** | **96%** |
-
-### Performance Summary
-
-| Metric | Result |
-|---|---:|
-| Evaluation queries | 5 |
-| Total recommendations | 25 |
-| Recommendations classified as relevant | 24 |
-| Recommendations classified as not relevant | 1 |
-| Average Precision@5 | 96% |
-| Average recommendation execution time | 0.0456 seconds |
-
-The execution time was measured during the initial evaluation run and excludes dataset loading and TF-IDF model fitting.
-
-The relevance labels were assigned through AI-assisted qualitative analysis of selected text excerpts. A recommendation was considered relevant if it demonstrated a meaningful connection to at least one requested theme.
-
-The reported results represent a preliminary evaluation rather than a general measure of system accuracy.
-
-## 13. Evaluation Execution
-
-To generate evaluation recommendations:
-
-```powershell
-python src/evaluate.py
-```
-
-To calculate Precision@5:
-
-```powershell
-python src/calculate_metrics.py
-```
-
-**Important:** Running `evaluate.py` regenerates the evaluation results CSV and overwrites existing relevance labels. Relevance assessments must be checked before recalculating metrics, particularly if the dataset, queries, or recommendation rankings have changed.
-
-## 14. System Limitations
-
-- Limited dataset size and literary coverage.
-- Unequal representation of literary genres.
-- Dependence on lexical similarity.
-- Limited understanding of semantic relationships.
-- Absence of Macedonian-specific stemming and lemmatization.
-- No personalized user profiles.
-- Limited evaluation query set.
-- Subjective and AI-assisted relevance assessments.
-- No independent expert evaluation.
-- No quantitative performance comparison against the baseline model.
-
-## 15. Responsible AI
-
-LiteraMK-AI considers privacy, fairness, transparency, explainability, reliability, and human oversight.
-
-The current application does not require user registration or personal information.
-
-Similarity scores are mathematical indicators of lexical similarity and should not be interpreted as probabilities or guarantees of thematic relevance.
-
-Dataset copyright and licensing conditions must be verified before public distribution or deployment.
-
-Further information is available in `docs/responsible_ai.md`.
-
-## 16. Project Documentation
-
-Additional documentation is available in the following files:
-
-- [Data Card and Data Dictionary](docs/data_card.md)
-- [Source List](docs/source_list.md)
 - [System Architecture](docs/architecture.md)
-- [System Evaluation](docs/evaluation.md)
-- [Responsible AI](docs/responsible_ai.md)
+- [Evaluation](docs/evaluation.md)
 - [Error Analysis](docs/error_analysis.md)
-- [AI Usage Log](docs/ai_usage_log.md)
+- [Data Card](docs/data_card.md)
 - [Decision Log](docs/decision_log.md)
+- [Responsible AI](docs/responsible_ai.md)
+- [AI Usage Log](docs/ai_usage_log.md)
+- [Source List](docs/source_list.md)
+- [Week 7 Progress Report](docs/week_7_progress.md)
 - [Project Evidence](docs/evidence/)
 
-## 17. Future Improvements
+## Current Limitations
 
-- Expand the Macedonian literary dataset.
-- Introduce Macedonian-specific language preprocessing.
-- Investigate semantic text embeddings.
-- Improve thematic and contextual understanding.
-- Optimize recommendation model parameters.
-- Compare the recommendation model against the baseline.
-- Expand the evaluation query set.
-- Conduct independent human relevance assessments.
-- Improve recommendation explainability.
-- Collect user feedback.
+- Limited dataset size.
+- Unverified dataset licensing and language information.
+- No individual user profiles.
+- Limited meaningful input validation.
+- No calibrated semantic similarity threshold.
+- Preliminary AI-assisted relevance assessment.
+- Small evaluation query set.
+- Similarity scores are not accuracy percentages.
+- No verified public deployment.
 
-## 18. AI Assistance Disclosure
+## Future Improvements
 
-OpenAI ChatGPT was used during project development to provide substantial assistance with technical explanations, code generation, debugging, evaluation design, relevance assessment, and documentation drafting.
+- Improve query validation.
+- Investigate semantic similarity thresholds.
+- Expand the literary dataset.
+- Verify dataset licensing and language information.
+- Conduct independent human relevance assessment.
+- Evaluate paraphrased recommendation relevance.
+- Improve recommendation explanations.
 
-The student executed the implementation, tested the application, examined the generated results, and collected project evidence.
+## AI Assistance
 
-Further details are documented in `docs/ai_usage_log.md`.
+ChatGPT was used to assist with algorithm explanations,
+implementation, debugging, evaluation design,
+preliminary relevance assessment, and documentation.
 
-## 19. Current Project Status
+The code was executed and tested locally by the student.
 
-The project currently provides a functional local prototype of a Macedonian literature recommendation system, including data preprocessing, a baseline model, TF-IDF recommendations, an interactive interface, and preliminary evaluation.
+AI-assisted evaluation results require further
+independent human verification.
 
-Further development and validation will be conducted according to the course requirements.
+## Project Information
 
-## 20. Conclusion
+University: South East European University (SEEU)
 
-LiteraMK-AI demonstrates the application of Natural Language Processing and content-based recommendation techniques to Macedonian literature.
+Faculty: Contemporary Sciences and Technologies
 
-The project provides a functional foundation for thematic literary discovery and demonstrates the practical application of TF-IDF, Cosine Similarity, data preprocessing, recommendation ranking, and system evaluation.
+Course: Introduction to Artificial Intelligence
+
+Student: Viktorija Ilievska
+
+Academic Year: 2026/2027
+
+Project Type: Individual Project
+
+## Project Status
+
+Functional prototype with three recommendation
+methods, an interactive user interface, comparative
+evaluation, and documented limitations.
+
+The project is under active development.

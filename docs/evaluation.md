@@ -1,158 +1,222 @@
-# LiteraMK-AI – System Evaluation
+# Evaluation – LiteraMK-AI
 
-## 1. Evaluation Objective
+## 1. Evaluation Objectives
 
-The objective of this evaluation is to assess the effectiveness of the LiteraMK-AI recommendation system in recommending relevant Macedonian literary works based on user-defined keywords and thematic interests.
+The purpose of the evaluation is to compare the effectiveness, response time, and recommendation consistency of three methods:
 
-The evaluation focuses on recommendation relevance, ranking performance, and response time.
+- Ranked Keyword Baseline
+- TF-IDF with Cosine Similarity
+- Semantic Embeddings
 
-## 2. Evaluation Methodology
+The evaluation investigates whether semantic embeddings can improve recommendation consistency when users express similar interests using different words.
 
-The recommendation system was evaluated using a processed dataset containing 123 Macedonian literary works.
+## 2. Evaluation Dataset
 
-The system uses TF-IDF vectorization and Cosine Similarity to calculate the similarity between the user query and the literary works in the dataset.
+The system contains 123 literary works and 48,941 text chunks.
 
-The evaluation process consisted of the following steps:
+Five original queries were selected for the comparative evaluation:
 
-1. Preparation of five different thematic user queries.
-2. Generation of the top five recommendations for each query.
-3. Recording similarity scores and recommendation rankings.
-4. Examination of text excerpts from the recommended literary works.
-5. Assignment of binary relevance labels.
-6. Calculation of Precision@5 and average response time.
+| ID | Query |
+|---|---|
+| 1 | љубов семејство традиција |
+| 2 | војна историја Македонија |
+| 3 | природа живот среќа |
+| 4 | пријателство детство |
+| 5 | слобода татковина |
 
-A total of 25 recommendations were evaluated.
+Each method returned five recommendations per query.
 
-## 3. Test Queries
+A total of 75 recommendations were evaluated.
 
-The following queries were selected to represent different literary interests:
+## 3. Evaluation Metrics
 
-| Query ID | User Query | Themes |
-|---|---|---|
-| 1 | љубов семејство традиција | Love, family, tradition |
-| 2 | војна историја Македонија | War, history, Macedonia |
-| 3 | природа живот среќа | Nature, life, happiness |
-| 4 | пријателство детство | Friendship, childhood |
-| 5 | слобода татковина | Freedom, homeland |
+### 3.1 Precision@5
 
-## 4. Relevance Criteria
+Precision@5 measures how many of the first five recommendations are relevant to the user's interests.
 
-Each recommendation was assigned a binary relevance label:
+Formula:
 
-- **1 – Relevant:** The literary work demonstrates a meaningful thematic connection to at least one of the themes included in the user query.
-- **0 – Not Relevant:** The literary work does not demonstrate a meaningful thematic connection, or the matching keywords appear only incidentally or in an unrelated context.
+`Precision@5 = Number of relevant recommendations / 5`
 
-The relevance assessment was based on the examination of text excerpts extracted using the `review_relevance.py` script.
+Average Precision@5 is calculated as the arithmetic mean of Precision@5 across all five queries.
 
-Keyword frequency was used as supporting information rather than as the sole criterion for determining relevance.
+A recommendation was considered relevant if the reviewed text excerpts demonstrated a meaningful connection to at least one of the requested themes.
 
-The relevance labels were developed through AI-assisted qualitative analysis and are subjective rather than independently validated expert annotations.
+The relevance labels were assigned with AI assistance and are preliminary. Independent human assessment is still required.
 
-## 5. Evaluation Metric – Precision@5
+### 3.2 Response Time
 
-Precision@5 measures the proportion of relevant recommendations among the first five results returned by the recommendation system.
+Response time measures how long the recommendation function takes to generate results.
 
-**Formula:**
+Formula:
 
-Precision@5 = Number of relevant recommendations in the top 5 / 5
+`Response Time = End Time - Start Time`
 
-The average Precision@5 is calculated by taking the mean of the Precision@5 values across all five test queries.
+The Python `time.perf_counter()` function was used to measure execution time.
 
-## 6. Evaluation Results
+Initial model loading and offline embedding generation are excluded from query response time.
 
-| Query ID | Relevant Recommendations | Total Recommendations | Precision@5 |
+### 3.3 Recommendation Overlap@5
+
+Recommendation Overlap@5 measures how many literary works remain in the top five recommendations when the original query is paraphrased.
+
+Formula:
+
+`Overlap@5 = |Original Recommendations ∩ Paraphrased Recommendations| / 5`
+
+A higher overlap indicates greater recommendation consistency. However, it does not necessarily indicate higher relevance or recommendation quality.
+
+## 4. Precision@5 Results
+
+| Query | Baseline | TF-IDF | Semantic |
 |---|---:|---:|---:|
-| 1 | 5 | 5 | 100% |
-| 2 | 5 | 5 | 100% |
-| 3 | 4 | 5 | 80% |
-| 4 | 5 | 5 | 100% |
-| 5 | 5 | 5 | 100% |
-| **Total / Average** | **24** | **25** | **96%** |
+| Love, family, tradition | 100% | 100% | 100% |
+| War, history, Macedonia | 100% | 100% | 100% |
+| Nature, life, happiness | 80% | 80% | 100% |
+| Friendship, childhood | 100% | 100% | 100% |
+| Freedom, homeland | 100% | 100% | 80% |
+| Average Precision@5 | 96% | 96% | 96% |
 
-The recommendation system returned five literary works for each test query.
+Each method achieved 24 relevant recommendations out of 25 according to the preliminary relevance labels.
 
-According to the assigned relevance labels, 24 out of 25 recommendations were classified as relevant.
+The results do not establish that one method has higher overall relevance than the others.
 
-**Average Precision@5 = (1.00 + 1.00 + 0.80 + 1.00 + 1.00) / 5 = 0.96**
+## 5. Response Time Results
 
-The resulting average Precision@5 was 96% under the defined relevance criteria.
-
-## 7. Response Time Evaluation
-
-The execution time of the recommendation function was measured using Python's `time.perf_counter()` function.
-
-| Query ID | Response Time (seconds) |
+| Method | Average Response Time |
 |---|---:|
-| 1 | 0.0635 |
-| 2 | 0.0373 |
-| 3 | 0.0390 |
-| 4 | 0.0405 |
-| 5 | 0.0477 |
-| **Average** | **0.0456** |
+| Ranked Keyword Baseline | 0.103785 s |
+| TF-IDF | 0.037098 s |
+| Semantic Embeddings | 0.058774 s |
 
-The average recommendation response time was approximately 45.6 milliseconds.
+TF-IDF achieved the fastest average response time in this experiment.
 
-These measurements indicate that the recommendation function can return results quickly for the current dataset and testing environment.
+The semantic model also provided fast recommendations because the book embeddings were generated and stored in advance.
 
-The measurements exclude the initial loading of the dataset and the fitting of the TF-IDF vectorizer.
+The response times represent measurements from the local testing environment and may differ on other hardware.
 
-## 8. Functional Testing
+## 6. Paraphrased Query Evaluation
 
-Additional functional tests were performed to verify the behavior of the recommendation system.
+Five paraphrased queries were used to investigate recommendation consistency.
 
-| Test Case | Expected Behavior | Result |
-|---|---|---|
-| Valid Macedonian query | Return relevant ranked recommendations | Passed |
-| Multiple keywords | Process multiple thematic keywords | Passed |
-| Uppercase input | Process input regardless of capitalization | Passed |
-| Empty input | Return no recommendations and display an appropriate message | Passed |
-| Unknown keywords | Return no matching recommendations | Passed |
-| Streamlit interface | Display recommendations to the user | Passed |
+| Original Query | Paraphrased Query |
+|---|---|
+| љубов семејство традиција | чувства меѓу блиските и наследени обичаи |
+| војна историја Македонија | вооружени конфликти и минатото на нашата земја |
+| природа живот среќа | убавината на околината и радоста на постоењето |
+| пријателство детство | другарување и спомени од најраните години |
+| слобода татковина | независност и припадност кон родната земја |
 
-## 9. Evaluation Files
+## 7. Recommendation Overlap Results
 
-The following files were used during the evaluation process:
+| Query | Baseline | TF-IDF | Semantic |
+|---|---:|---:|---:|
+| Love, family, tradition | 0% | 0% | 20% |
+| War, history, Macedonia | 20% | 20% | 40% |
+| Nature, life, happiness | 20% | 40% | 0% |
+| Friendship, childhood | 20% | 20% | 20% |
+| Freedom, homeland | 0% | 0% | 40% |
+| Average Overlap@5 | 12% | 16% | 24% |
 
-- `tests/evaluation_queries.csv` – Contains the five evaluation queries.
-- `tests/evaluation_results.csv` – Contains recommendation rankings, similarity scores, and relevance labels.
-- `src/evaluate.py` – Generates evaluation recommendations and measures response time.
-- `src/review_relevance.py` – Extracts keyword occurrences and surrounding text excerpts.
-- `src/calculate_metrics.py` – Records the assigned relevance labels and calculates Precision@5.
+The semantic model achieved the highest average recommendation overlap.
 
-## 10. System Limitations
+However, TF-IDF performed better for the nature, life, and happiness query. This demonstrates that semantic embeddings do not always produce more consistent recommendations.
 
-Although the initial evaluation produced promising results, several limitations were identified:
+The relevance of the 75 paraphrased recommendations has not yet been evaluated.
 
-- The dataset contains only 123 Macedonian literary works.
-- TF-IDF primarily relies on lexical similarity rather than deep semantic understanding.
-- The system may not recognize synonyms or different grammatical forms of Macedonian words.
-- Keywords with multiple meanings may lead to less relevant recommendations.
-- The relevance review script uses substring matching, which may identify unrelated words containing the same sequence of characters.
-- The evaluation includes only five test queries and 25 recommendations.
-- Relevance labels are subjective and were assigned using selected text excerpts rather than complete literary works.
-- A recommendation can be classified as relevant even if it matches only one of several requested themes.
-- No independent expert or external user evaluation was conducted.
+## 8. Paraphrased Query Response Time
 
-Therefore, the reported Precision@5 should be interpreted as a preliminary evaluation result rather than a general measure of system accuracy.
+| Method | Average Response Time |
+|---|---:|
+| Ranked Keyword Baseline | 0.219688 s |
+| TF-IDF | 0.036835 s |
+| Semantic Embeddings | 0.055130 s |
 
-## 11. Future Improvements
+The keyword baseline required more processing time for the longer queries.
 
-Potential improvements to the recommendation system include:
+TF-IDF and Semantic Embeddings maintained relatively stable response times during the experiment.
 
-- Expanding the Macedonian literary dataset.
-- Applying Macedonian language stemming or lemmatization.
-- Introducing semantic similarity methods and multilingual language models.
-- Improving the recognition of synonyms and thematic relationships.
-- Introducing more detailed relevance criteria.
-- Evaluating the system using a larger and more diverse set of queries.
-- Collecting independent relevance assessments and user feedback.
+## 9. Functional Testing
 
-## 12. Conclusion
+| ID | Test | Expected Result | Actual Result | Status |
+|---|---|---|---|---|
+| T01 | Ranked Baseline | Five recommendations | Five recommendations in 0.1470 s | PASS |
+| T02 | TF-IDF | Five ranked recommendations | Five recommendations in 0.0675 s | PASS |
+| T03 | Semantic Embeddings | Five semantic recommendations | Five recommendations in 0.0982 s | PASS |
+| T04 | Paraphrased Query | Generate recommendations | Five recommendations in 0.1199 s | PASS |
+| T05 | Empty Input | Display warning | Warning displayed | PASS |
+| T06 | Invalid Input: xyzabc123 | Display warning | Warning displayed | PASS |
+| T07 | Meaningless Cyrillic Input | Reject meaningless input | Five recommendations in 0.0986 s | FAIL |
 
-The initial evaluation demonstrates that LiteraMK-AI can generate ranked recommendations for Macedonian literary works based on user-defined thematic keywords.
+Total tests: 7
 
-Under the selected evaluation criteria, the system achieved an average Precision@5 of 96%, with 24 out of 25 recommendations classified as relevant and an average recommendation response time of approximately 0.0456 seconds.
+Passed tests: 6
 
-The results demonstrate the potential of TF-IDF and Cosine Similarity as an initial approach to content-based literary recommendation.
+Failed tests: 1
 
-However, further evaluation with a larger test set and independent relevance assessments is necessary to establish the reliability and generalizability of the system.
+Functional test pass rate: 85.71%
+
+## 10. Final Model Comparison
+
+| Metric | Baseline | TF-IDF | Semantic |
+|---|---:|---:|---:|
+| Preliminary Precision@5 | 96% | 96% | 96% |
+| Original Query Response Time | 0.103785 s | 0.037098 s | 0.058774 s |
+| Paraphrased Query Response Time | 0.219688 s | 0.036835 s | 0.055130 s |
+| Average Overlap@5 | 12% | 16% | 24% |
+
+## 11. Interpretation of Results
+
+The keyword baseline provides a simple reference method without requiring a pretrained language model.
+
+TF-IDF provides efficient recommendations based on word importance and textual similarity.
+
+Semantic Embeddings provide an alternative approach based on learned text representations. The semantic model achieved the highest average recommendation overlap when the wording of the queries changed.
+
+However, the results do not prove that semantic recommendations are always more relevant.
+
+## 12. Evaluation Limitations
+
+- Only five original and five paraphrased queries were tested.
+- Relevance labels were assigned with AI assistance.
+- Independent human relevance assessment has not been completed.
+- Different excerpt selection methods were used during relevance assessment.
+- The relevance criterion requires a meaningful connection to at least one requested theme.
+- Recommendation overlap measures consistency rather than relevance.
+- Response times were measured in a single local environment.
+- The semantic model does not currently reject meaningless Cyrillic input.
+- Similarity scores are not calibrated probabilities.
+- The language and licensing information of the dataset require further verification.
+
+## 13. Evaluation Evidence
+
+The following files contain the experimental results:
+
+- `tests/all_models_comparison.csv`
+- `tests/all_models_summary.csv`
+- `tests/all_models_precision.csv`
+- `tests/paraphrased_results.csv`
+- `tests/paraphrased_query_metrics.csv`
+- `tests/paraphrased_summary.csv`
+
+Additional screenshots are stored in the `docs/evidence` directory.
+
+## 14. Future Evaluation
+
+Future evaluation should include:
+
+- A larger and more diverse set of queries.
+- Independent human relevance assessment.
+- Consistent evidence selection for all methods.
+- Relevance evaluation of paraphrased recommendations.
+- Additional testing of meaningless and unrelated queries.
+- Investigation of an appropriate similarity threshold.
+- Repeated response time measurements.
+
+## 15. Conclusion
+
+The evaluation demonstrates that all three recommendation methods are functional.
+
+TF-IDF achieved the fastest response time, while Semantic Embeddings achieved the highest average recommendation consistency in the paraphrased query experiment.
+
+The current results are promising but preliminary. Further testing is required before making general conclusions about recommendation quality.
