@@ -1,0 +1,8 @@
+﻿test_id,description,expected_result,actual_result,status
+T01,Normal keyword search,"['S01', 'S03']","['S01', 'S03']",PASS
+T02,Empty dataset,[],[],PASS
+T03,Duplicate code detection,1,1,PASS
+T04,Uppercase keyword,"['S01', 'S03']","['S01', 'S03']",PASS
+T05,Unknown keyword,[],[],PASS
+T06,Missing book content,['S03'],['S03'],PASS
+T07,Empty user input,[],[],PASS

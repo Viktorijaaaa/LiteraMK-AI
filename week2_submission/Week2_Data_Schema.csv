@@ -1,0 +1,9 @@
+﻿field,data_type,description
+code,String,Unique book identifier
+title,String,Book title
+author,String,Book author
+genre,String,Literary genre
+year,Integer,Publication year
+text,String,Book content
+word_count,Integer,Number of words
+source_files,String,Source file identifier
