@@ -1,0 +1,31 @@
+﻿query,expected_valid,v1_actual,v2_actual,v1_passed,v2_passed,v2_message
+семејни тајни,True,True,True,True,True,
+загуба и надеж,True,True,True,True,True,
+живот на село,True,True,True,True,True,
+борба за правда,True,True,True,True,True,
+детски спомени,True,True,True,True,True,
+љубовна трагедија,True,True,True,True,True,
+човечки судбини,True,True,True,True,True,
+страв и храброст,True,True,True,True,True,
+печалбарство,True,True,False,True,False,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.
+"тага, болка и осаменост",True,True,True,True,True,
+СРЕЌА,True,True,True,True,True,
+  вистинско пријателство  ,True,True,True,True,True,
+црн,True,False,True,False,True,
+врв,True,False,True,False,True,
+психолошки роман,True,True,True,True,True,
+фжњтрш,False,False,False,True,True,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.
+аааааааа,False,False,False,True,True,Внесениот текст содржи невалидни зборови.
+кљмшџф,False,False,False,True,True,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.
+зупрафолек,False,True,False,False,True,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.
+брашмолука,False,True,False,False,True,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.
+трзапулек,False,True,False,False,True,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.
+шлапурдекс,False,True,False,False,True,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.
+987654321,False,False,False,True,True,Ве молиме внесете текст на македонски јазик.
+@@@###,False,False,False,True,True,Ве молиме внесете текст на македонски јазик.
+randomtext,False,False,False,True,True,Ве молиме внесете текст на македонски јазик.
+љубовabc,False,False,False,True,True,Ве молиме внесете текст на македонски јазик.
+семејство2026,False,False,False,True,True,Ве молиме внесете текст на македонски јазик.
+...,False,False,False,True,True,Внесете најмалку еден збор.
+љубов зупрафолек брашмолука,False,True,False,False,True,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.
+зупрафолек и брашмолука,False,True,False,False,True,Внесот содржи премногу непрепознаени зборови. Обидете се со поинаква формулација.

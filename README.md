@@ -362,3 +362,92 @@ methods, an interactive user interface, comparative
 evaluation, and documented limitations.
 
 The project is under active development.
+
+---
+
+## Week 8 – Latest Improvements
+
+### Improved Input Validation
+
+The application now uses vocabulary-based input validation to identify meaningless queries and improve the handling of valid Macedonian words.
+
+| Validation Method | Development Accuracy | Unseen Accuracy |
+|---|---:|---:|
+| Rule-Based V1 | 86.67% | 73.33% |
+| Vocabulary-Based V2 | 100% | 96.67% |
+
+Each test set contains 30 cases.
+
+### Extended Evaluation
+
+- 15 search queries
+- 3 recommendation methods
+- 225 generated recommendations
+- 212 unique query-book assessment cases
+
+### Average Response Time
+
+| Method | Response Time |
+|---|---:|
+| Ranked Keyword Baseline | 0.105314 s |
+| TF-IDF | 0.041348 s |
+| Semantic Embeddings | 0.065929 s |
+
+Response times exclude model initialization.
+
+### Relevance Evaluation
+
+For the query "осаменост и тага":
+
+| Method | Precision@5 |
+|---|---:|
+| Ranked Keyword Baseline | 40–60% |
+| TF-IDF | 80–100% |
+| Semantic Embeddings | 80% |
+
+These results are based on AI-assisted relevance assessment for one query. They do not represent overall performance across all 15 queries.
+
+### Evaluation Tools
+
+Run the main application:
+
+```bash
+python -m streamlit run app.py
+```
+
+Run the human relevance evaluation interface:
+
+```bash
+python -m streamlit run human_evaluation_app.py --server.port 8502
+```
+
+Run the paraphrased query evaluation interface:
+
+```bash
+python -m streamlit run paraphrase_evaluation_app.py --server.port 8503
+```
+
+These applications require the locally prepared dataset and relevant project files.
+
+### Dataset Analysis
+
+The current dataset contains 123 books:
+
+- 98 predominantly Cyrillic-script books.
+- 25 predominantly Latin-script books.
+
+Script analysis is not definitive language identification.
+
+### Current Limitations
+
+- Uncommon valid words may be rejected by the input validator.
+- Extended relevance evaluation is incomplete.
+- Paraphrased recommendation relevance assessment remains pending.
+- Human relevance assessments are subjective and AI-assisted.
+- Exact dataset languages and redistribution permissions remain unverified.
+
+### Weekly Documentation
+
+Detailed experimental results and development progress are available in:
+
+[Week 8 Progress Report](docs/week_8_progress.md)

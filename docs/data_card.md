@@ -221,3 +221,39 @@ The LiteraMK-AI dataset provides a structured foundation for developing and eval
 Data preprocessing and validation have produced a dataset containing 123 literary works with no missing values, duplicate codes, or empty texts.
 
 Although the dataset is suitable for the current prototype, further improvements in literary coverage, metadata verification, thematic annotation, and licensing verification are necessary.
+
+---
+
+## Week 8 – Dataset Script and Language Analysis
+
+An automated script analysis was conducted on the textual content of all 123 books.
+
+| Script Category | Number of Books | Percentage |
+|---|---:|---:|
+| Mostly Cyrillic | 98 | 79.67% |
+| Mostly Latin | 25 | 20.33% |
+| Total | 123 | 100% |
+
+The Latin-script titles appear to include 19 Albanian and 6 Turkish titles.
+
+Script analysis does not provide definitive language identification. Additional verification is required.
+
+### Vocabulary Information
+
+- Books processed: 123
+- Extracted word occurrences: 4,939,812
+- Unique vocabulary words: 210,055
+
+The extracted vocabulary is used for input validation.
+
+### Dataset Scope
+
+The original dataset was preserved to maintain consistency with previously generated embeddings and experimental results.
+
+Language-based filtering remains a planned improvement.
+
+### Licensing and Redistribution
+
+The dataset was obtained from course resources. Its redistribution license has not been independently verified.
+
+Original book texts, processed datasets, and screenshots containing substantial book excerpts should not be publicly distributed without appropriate permission.

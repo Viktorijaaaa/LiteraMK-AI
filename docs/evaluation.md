@@ -220,3 +220,74 @@ The evaluation demonstrates that all three recommendation methods are functional
 TF-IDF achieved the fastest response time, while Semantic Embeddings achieved the highest average recommendation consistency in the paraphrased query experiment.
 
 The current results are promising but preliminary. Further testing is required before making general conclusions about recommendation quality.
+
+---
+
+## Week 8 – Extended Evaluation
+
+### Similarity Threshold Testing
+
+A total of 15 queries were tested, including 8 valid and 7 invalid inputs. Valid and invalid queries received overlapping cosine similarity scores. The highest observed classification accuracy among the tested thresholds was 86.67%.
+
+A fixed similarity threshold was therefore not selected as the main input validation method.
+
+### Input Validation Evaluation
+
+| Test Set | Rule-Based V1 | Vocabulary-Based V2 |
+|---|---:|---:|
+| Development set (30 cases) | 86.67% | 100% |
+| Unseen set (30 cases) | 73.33% | 96.67% |
+
+The vocabulary-based validator demonstrated improved performance on the unseen test set. However, uncommon valid words such as "печалбарство" may still be rejected.
+
+### Extended Recommendation Evaluation
+
+The extended experiment included 15 queries, three recommendation methods, and 225 recommendations.
+
+| Model | Average Response Time (seconds) |
+|---|---:|
+| Ranked Keyword Baseline | 0.105314 |
+| TF-IDF | 0.041348 |
+| Semantic Embeddings | 0.065929 |
+
+Model initialization time was excluded.
+
+### Human Relevance Assessment
+
+Duplicate query-book pairs were removed, resulting in 212 unique assessment cases.
+
+For the query "осаменост и тага", 14 unique books were reviewed:
+
+- Relevant: 9
+- Not relevant: 3
+- Unsure: 2
+
+The assessment was based on selected book excerpts and AI-assisted human judgment.
+
+### Precision@5 with Uncertain Assessments
+
+Minimum Precision@5 = Relevant recommendations / 5
+
+Maximum Precision@5 = (Relevant + Unsure recommendations) / 5
+
+| Model | Minimum Precision@5 | Maximum Precision@5 |
+|---|---:|---:|
+| Ranked Keyword Baseline | 40% | 60% |
+| TF-IDF | 80% | 100% |
+| Semantic Embeddings | 80% | 80% |
+
+These results apply only to the selected query and do not represent overall performance across all 15 queries.
+
+### Paraphrased Query Relevance
+
+A separate evaluation interface was prepared for 14 unique assessment cases related to the paraphrased query "независност и припадност кон родната земја".
+
+The interface is functional, but relevance assessment remains pending.
+
+### Evaluation Limitations
+
+- Limited number of completed relevance assessments.
+- Subjective and AI-assisted relevance judgments.
+- Uncertain assessments preserved without forced classification.
+- Selected excerpts may not represent complete book content.
+- Recommendation overlap does not necessarily indicate relevance.

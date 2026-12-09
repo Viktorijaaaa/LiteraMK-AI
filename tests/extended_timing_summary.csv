@@ -1,0 +1,4 @@
+﻿model,total_queries,total_recommendations,average_response_time
+Ranked Keyword Baseline,15,75,0.10531378666831491
+Semantic Embeddings,15,75,0.0659289333348473
+TF-IDF,15,75,0.041348186664981766

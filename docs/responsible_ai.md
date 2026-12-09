@@ -105,3 +105,55 @@ Security testing for a public deployment has not yet been performed.
 LiteraMK-AI aims to provide transparent and useful literary recommendations while acknowledging its current technical and evaluation limitations.
 
 Human oversight, responsible data usage, and transparent reporting remain important parts of the project.
+
+---
+
+## Week 8 – Responsible AI Improvements
+
+### Input Reliability
+
+Vocabulary-based validation was introduced to reduce meaningless input and improve the reliability of user interaction.
+
+However, valid words that are not represented in the vocabulary may be incorrectly rejected.
+
+### Human Oversight
+
+Separate evaluation interfaces allow a reviewer to inspect book excerpts and assess recommendation relevance.
+
+The available assessment options are:
+
+- Relevant
+- Not relevant
+- Unsure
+
+Written explanations are required to support assessment decisions.
+
+### Transparency and Uncertainty
+
+Uncertain assessments are preserved rather than converted into unsupported binary labels.
+
+Minimum and maximum Precision@5 values are reported when uncertain assessments are present.
+
+### Evaluation Bias
+
+Relevance assessment is subjective and may be influenced by selected excerpts and AI assistance.
+
+The current evaluation should not be interpreted as fully independent human assessment.
+
+### Language Representation
+
+The dataset contains 98 predominantly Cyrillic-script books and 25 predominantly Latin-script books.
+
+Exact language identification remains unverified. Future language filtering should respect the multilingual composition of the dataset and the intended project scope.
+
+### Copyright and Dataset Usage
+
+The redistribution license of the dataset remains unverified.
+
+Original book texts, processed datasets, and substantial book excerpts should not be publicly distributed without appropriate permission.
+
+### Responsible Reporting
+
+Only completed experiments and observed results are reported as completed work.
+
+Pending relevance assessments and unresolved limitations are explicitly documented.

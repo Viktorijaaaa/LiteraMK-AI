@@ -21,3 +21,6 @@ Thumbs.db
 # Literary datasets - pending copyright verification
 data/raw/
 data/processed/
+
+# Local backup files
+app_week7_backup.py

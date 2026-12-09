@@ -176,3 +176,37 @@ The error analysis demonstrates that the current prototype successfully generate
 However, meaningful input validation, recommendation relevance, dataset verification, and semantic similarity calibration require further improvement.
 
 Identifying and documenting these limitations is an important part of developing a reliable AI recommendation system.
+
+---
+
+## Week 8 – Error Analysis
+
+| Identified Problem | Implemented Solution | Current Status |
+|---|---|---|
+| Meaningless Cyrillic input returned recommendations | Vocabulary-based input validation | Improved |
+| Valid words without vowels were rejected | Improved validation rules | Resolved for tested examples |
+| Valid and invalid queries received similar cosine similarity scores | Evaluated multiple similarity thresholds | Threshold-only approach rejected |
+| Uncommon valid words may be rejected | Identified vocabulary coverage limitation | Unresolved |
+| Uncertain book relevance | Introduced an Unsure assessment option | Implemented |
+| Limited relevance evaluation | Extended evaluation to 15 queries and prepared a review interface | Partially completed |
+| Multiple writing scripts in the dataset | Automated script distribution analysis | Identified |
+
+### Remaining Validation Error
+
+The valid Macedonian word "печалбарство" was rejected by the vocabulary-based validator.
+
+This demonstrates that vocabulary membership alone cannot guarantee correct identification of meaningful input.
+
+### Recommendation Errors
+
+For the query "осаменост и тага", the keyword baseline returned two confirmed irrelevant recommendations, while semantic embeddings returned one confirmed irrelevant recommendation.
+
+TF-IDF returned four confirmed relevant recommendations and one uncertain recommendation.
+
+### Future Improvements
+
+- Improve vocabulary coverage.
+- Investigate morphological processing.
+- Extend independent relevance assessment.
+- Verify book languages and investigate language filtering.
+- Complete paraphrased recommendation relevance evaluation.

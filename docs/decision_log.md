@@ -77,3 +77,31 @@
 **Decision:** Keep raw literary texts, processed datasets, and generated embeddings outside the public GitHub repository.
 
 **Reason:** Dataset licensing and redistribution rights require further verification. Local storage also avoids uploading large generated files.
+
+---
+
+## Week 8 – Technical Decisions
+
+**Date:** December 9, 2026
+
+| Decision | Reason |
+|---|---|
+| Reject a fixed similarity threshold as the main validation method | Valid and invalid queries received overlapping similarity scores |
+| Introduce vocabulary-based validation | Improved recognition of meaningful input |
+| Preserve the rule-based validator | Allows comparison between validation versions |
+| Use an unseen validation test set | Reduces dependence on development test cases |
+| Extend evaluation to 15 queries | Provides a broader set of experimental results |
+| Remove duplicate query-book assessment cases | Avoids repeated relevance assessment |
+| Hide model names during relevance assessment | Reduces potential model-related bias |
+| Preserve uncertain relevance labels | Avoids unsupported classification |
+| Calculate minimum and maximum Precision@5 | Accounts for uncertain assessments |
+| Preserve the current 123-book dataset | Maintains consistency with existing experiments and embeddings |
+| Exclude original book texts from public distribution | Redistribution permissions remain unverified |
+
+### Deferred Decisions
+
+Language filtering will be considered after additional language verification.
+
+Further relevance assessment is required before selecting an overall best-performing recommendation method.
+
+Paraphrased recommendation relevance assessment has been postponed until the next development phase.

@@ -1,11 +1,11 @@
 
 import streamlit as st
 import time
-import re
 from pathlib import Path
 
 from src.recommender import recommend_books
 from src.baseline_ranked import baseline_search
+from src.input_validator import validate_query
 
 
 # KONFIGURACIJA NA WEB APLIKACIJATA
@@ -88,20 +88,20 @@ else:
 
 if st.button("Пронајди препораки", type="primary"):
 
-    # Go normalizirame korisnichkiot vnes
+    # Normalizacija na korisnichkiot vnes
     query = interests.replace(",", " ").strip()
 
-    # VALIDACIJA NA KORISNICHKIOT VNES
+    # NOVA VALIDACIJA NA KORISNICHKIOT VNES
 
-    if not query:
+    is_valid, validation_message = validate_query(query)
 
-        st.warning("Ве молиме внесете ги вашите интереси.")
+    # Ako vnesot e nevaliden, ne generirame preporaki
 
-    elif not re.search(r"[А-Яа-яЃѓЅѕЈјЉљЊњЌќЏџ]", query):
+    if not is_valid:
 
-        st.warning(
-            "Ве молиме внесете интереси на македонски јазик."
-        )
+        st.warning(validation_message)
+
+    # Proverka dali embeddings se dostapni
 
     elif (
         method == "Semantic Embeddings"

@@ -1,0 +1,4 @@
+﻿model,total_recommendations,relevant,not_relevant,unsure,min_precision_at_5,max_precision_at_5
+Ranked Keyword Baseline,5,2,2,1,40.0,60.0
+Semantic Embeddings,5,4,1,0,80.0,80.0
+TF-IDF,5,4,0,1,80.0,100.0

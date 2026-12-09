@@ -44,3 +44,49 @@ The relevance assessments were performed with AI assistance using selected liter
 These assessments are preliminary and require independent human verification.
 
 AI assistance was also used to prepare documentation drafts. The student is responsible for reviewing, understanding, and verifying the submitted content.
+
+---
+
+## Week 8 – AI Assistance Log
+
+**Date:** December 9, 2026
+
+**AI Tool:** ChatGPT
+
+### Purpose of AI Assistance
+
+AI assistance was used to support:
+
+- Similarity threshold experiment design.
+- Python code generation and debugging.
+- Vocabulary extraction and input validation implementation.
+- Development and unseen test case preparation.
+- Extended recommendation evaluation.
+- Development of Streamlit relevance assessment interfaces.
+- Interpretation of selected book excerpts.
+- Relevance assessment discussions.
+- Precision@5 calculations.
+- Dataset script analysis.
+- Technical documentation and presentation preparation.
+
+### Student Contribution
+
+I executed the Python scripts, tested the application, collected experimental results, reviewed selected book excerpts, entered relevance assessments and explanations, and maintained the project repository.
+
+### Evaluation Transparency
+
+The relevance assessment for the query "осаменост и тага" involved AI-assisted discussion and interpretation.
+
+Therefore, the results are not presented as fully independent human judgments.
+
+Two uncertain assessments were preserved without assigning unsupported relevance labels.
+
+The paraphrased query evaluation interface was implemented, but its relevance assessments remain incomplete.
+
+### Verification and Limitations
+
+Experimental results were collected from actual program execution.
+
+AI-generated suggestions and code require student review and understanding.
+
+The dataset redistribution license and exact book languages remain unverified.

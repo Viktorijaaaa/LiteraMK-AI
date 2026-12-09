@@ -417,3 +417,39 @@ The architecture supports comparison between
 different recommendation approaches and allows
 future improvements without redesigning the
 entire system.
+
+---
+
+## Week 8 – Architecture Improvements
+
+The system architecture was extended with vocabulary-based input validation and separate evaluation tools.
+
+### Updated Application Workflow
+
+1. The user enters a search query.
+2. The application normalizes the input.
+3. The input validator checks the query using validation rules and vocabulary information.
+4. Invalid input produces a warning message.
+5. Valid input is passed to the selected recommendation method.
+6. The recommendation method ranks the books.
+7. The application displays the top five recommendations when available.
+
+### New Components
+
+| Component | Responsibility |
+|---|---|
+| build_vocabulary.py | Extracts vocabulary from the book dataset |
+| input_validator.py | Validates user input |
+| extended_evaluation.py | Evaluates three recommendation methods across 15 queries |
+| human_evaluation_app.py | Supports structured book relevance assessment |
+| paraphrase_evaluation_app.py | Supports paraphrased query relevance assessment |
+| calculate_human_precision.py | Calculates minimum and maximum Precision@5 |
+| check_dataset_language.py | Analyzes the writing scripts of book texts |
+
+### Evaluation Architecture
+
+The evaluation tools operate separately from the main recommendation application.
+
+Recommendation results are stored in CSV files. Human assessments and written explanations are collected through separate Streamlit interfaces.
+
+The evaluation results are then used to calculate performance metrics without modifying the original recommendation results.
