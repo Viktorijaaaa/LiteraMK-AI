@@ -4,14 +4,10 @@ from src.config import MIN_KNOWN_RATIO
 from src.data_access import load_vocabulary
 
 
-# MAKEDONSKA AZBUKA
-
 MACEDONIAN_LETTERS = "абвгдѓежзѕијклљмнњопрстќуфхцчџш"
 
 
-# VALIDACIJA NA KORISNICHKIOT VNES
-
-def validate_query(query):
+def validate_query(query, allow_unknown=False):
 
     query = query.strip().lower()
 
@@ -37,7 +33,7 @@ def validate_query(query):
     if not words:
         return False, "Внесете најмалку еден збор."
 
-    # Proverka za prekumerno povtoruvanje
+    # Proverka za povtoruvanje na bukvi
     for word in words:
 
         if re.search(r"(.)\1{3,}", word):
@@ -57,12 +53,13 @@ def validate_query(query):
 
     known_ratio = len(known_words) / len(words)
 
-    # Proverka na minimalniot odnos
-    if known_ratio < MIN_KNOWN_RATIO:
+    # Proverka na poznati i nepoznati zborovi
+    if known_ratio < MIN_KNOWN_RATIO and not allow_unknown:
 
         return False, (
             "Внесот содржи премногу непознати зборови. "
-            "Обидете се со поинаква формулација."
+            "Обидете се со поинаква формулација или "
+            "дозволете пребарување со непознати зборови."
         )
 
     return True, ""

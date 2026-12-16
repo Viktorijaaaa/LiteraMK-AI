@@ -107,3 +107,16 @@ checked all three recommendation methods, tested
 input validation and ran automated regression tests.
 
 Result: All four regression test groups passed.
+
+## Week 9 – AI Assistance
+
+ChatGPT assisted with architecture refactoring,
+code generation, debugging, regression tests,
+unknown-word handling, language identification,
+relevance assessment, metric calculations,
+and documentation.
+
+The student executed the tests locally, reviewed
+the recommendations, and recorded the final assessments.
+
+Independent relevance assessment remains future work.

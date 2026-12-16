@@ -274,3 +274,19 @@ locally by the student.
 - Student: Viktorija Ilievska
 - Academic Year: 2026/2027
 - Project Type: Individual Project
+
+## Week 9 Improvements
+
+- Layered project architecture.
+- Centralized configuration and data access.
+- Separate recommendation and validation services.
+- Optional confirmation for unknown words.
+- Automatic dataset language identification.
+- Paraphrased query relevance evaluation.
+- Eight successfully passed automated tests.
+
+Run the automated tests:
+
+    python -m unittest discover -s tests -v
+
+Full progress report: [Week 9](docs/week_9_progress.md)

@@ -1,0 +1,124 @@
+﻿code,title,author,sample_1,sample_2,sample_3,predicted_language,language_name,agreement,requires_review
+9,Калеш Анѓа,Попов Стале,mk,mk,mk,mk,Macedonian,3,False
+10,Пустина,Абаџиев Ѓорѓи,mk,mk,mk,mk,Macedonian,3,False
+11,Она што беше небо,Малевски Владо,mk,mk,mk,mk,Macedonian,3,False
+12,Тврдоглави,Јаневски Славко,mk,mk,mk,mk,Macedonian,3,False
+13,Солунските атентатори,Бошковски Јован,mk,mk,mk,mk,Macedonian,3,False
+14,Читано отпосле,Чашуле Коле,mk,mk,mk,mk,Macedonian,3,False
+15,Послание,Конески Блаже,mk,mk,mk,mk,Macedonian,3,False
+16,Раѓањето на зборот,Шопов Ацо,mk,mk,mk,mk,Macedonian,3,False
+17,Будалетинки,Јованоски Мето,mk,mk,mk,mk,Macedonian,3,False
+18,Посегање по чудесното,Иваноски Србо,mk,mk,mk,mk,Macedonian,3,False
+19,Прогонети од рајот,Матевски Матеја,mk,mk,mk,mk,Macedonian,3,False
+20,Живеј песно!,Тодоровски Гане,mk,mk,mk,mk,Macedonian,3,False
+21,Белата долина,Дракул Симон,mk,mk,mk,mk,Macedonian,3,False
+22,Кратката прослет на Моно Самоников,Солев Димитар,mk,mk,mk,mk,Macedonian,3,False
+23,Провиденија,Попоски Анте,mk,mk,mk,mk,Macedonian,3,False
+24,Вода. Зарек,Стрезовски Јован,mk,mk,mk,mk,Macedonian,3,False
+25,Избор,Иванов Благоја,mk,mk,mk,mk,Macedonian,3,False
+26,Од премудрата тишина,Ташковски Љубен,mk,mk,mk,mk,Macedonian,3,False
+27,Свадбата на Мара,Костов Владимир,mk,mk,mk,mk,Macedonian,3,False
+28,Големите скитачи,Фотев Методија,mk,mk,mk,mk,Macedonian,3,False
+29,Црноборје,Ширилов Петар,mk,mk,mk,mk,Macedonian,3,False
+30,Пиреј; Дениција,Андреевски Петре,mk,mk,mk,mk,Macedonian,3,False
+31,Сончева белегија,Котески Јован,mk,mk,mk,mk,Macedonian,3,False
+32,Последниот лет на птицата селица,Варошлија Бранко,mk,mk,mk,mk,Macedonian,3,False
+33,Потковица на смртта и надежта,Неделковски Миле,mk,mk,mk,mk,Macedonian,3,False
+34,Пасквелија,Чинго Живко,mk,mk,mk,mk,Macedonian,3,False
+35,Александар и смртта,Мицковиќ Слободан,mk,mk,mk,mk,Macedonian,3,False
+36,Црвениот коњ,Ѓорѓиевски Ташко,mk,mk,mk,mk,Macedonian,3,False
+37,Некој ме уми,Бошковски Т. Петар,mk,mk,mk,mk,Macedonian,3,False
+38,Храм. Молитви,Ренџов Михаил,mk,mk,mk,mk,Macedonian,3,False
+39,Вежби за ИБН Пајко,Николова Оливера,mk,mk,mk,mk,Macedonian,3,False
+40,Заштитна повелба,Павлоски Радован,mk,mk,mk,mk,Macedonian,3,False
+41,"Само понатаму, во височините",Павлоски Јован,mk,mk,mk,mk,Macedonian,3,False
+42,Црни соколи - бели меглени,Чаповски Иван,mk,mk,mk,mk,Macedonian,3,False
+43,Непредвидени прошетки,Урошевиќ Влада,mk,mk,mk,mk,Macedonian,3,False
+44,Оствор на копно,Ѓузел Богомил,mk,mk,mk,mk,Macedonian,3,False
+45,Босфорско завештание,Петровски Трајан,mk,mk,mk,mk,Macedonian,3,False
+46,Зоја,Гилевски Паскал,mk,mk,mk,mk,Macedonian,3,False
+47,Тимотеј и Лидија,Ширилов Ташко,mk,mk,mk,mk,Macedonian,3,False
+48,Поезија,Дабески Петко,mk,mk,mk,mk,Macedonian,3,False
+49,Не будете ме ноќва,Јакимовски Чедо,mk,mk,mk,mk,Macedonian,3,False
+50,Бесконечното,Михаилова Гордана,mk,mk,mk,mk,Macedonian,3,False
+51,Ветришта над Равен,Крстев Христо,mk,mk,mk,mk,Macedonian,3,False
+52,Татковите книги,Старова Луан,mk,mk,mk,mk,Macedonian,3,False
+53,Направи едно чудо,Јоциќ Светлана,mk,mk,mk,mk,Macedonian,3,False
+54,Аквамарин,Урошевиќ Тања,mk,mk,mk,mk,Macedonian,3,False
+55,Уткини соседи,Павлоски Божин,mk,mk,mk,mk,Macedonian,3,False
+56,Сивите гребени,Јачев Ристо,mk,mk,mk,mk,Macedonian,3,False
+57,Аристотел од Ресен,Ковачески Зоран,mk,mk,mk,mk,Macedonian,3,False
+58,Чувар на полето,Василевски Ристо,mk,mk,mk,mk,Macedonian,3,False
+59,Бунар,Башевски Димитар,mk,mk,mk,mk,Macedonian,3,False
+60,Кон другата земја,Маџунков Митко,mk,mk,mk,mk,Macedonian,3,False
+61,Ѕидање сон,Чаловски Тодор,mk,mk,mk,mk,Macedonian,3,False
+62,Изучување на молкот,Вангелов Атанас,mk,mk,mk,mk,Macedonian,3,False
+63,Ангелот од Курбиново,Клетников Ефтим,mk,mk,mk,mk,Macedonian,3,False
+64,Небесен оган,Бакевски Петре,mk,mk,mk,mk,Macedonian,3,False
+65,На небото книга,Чачански Крсте,mk,mk,mk,mk,Macedonian,3,False
+66,Шупливи ореви,Манчев Васе,mk,mk,mk,mk,Macedonian,3,False
+67,Жива рана,Лазаров Ристо,mk,mk,mk,mk,Macedonian,3,False
+68,Силјан повторно лета,Крстевски Трајче,mk,mk,mk,mk,Macedonian,3,False
+69,Снегот во Казабланка,Колбе Кица,mk,mk,mk,mk,Macedonian,3,False
+70,Избор,Михајловски Драги,mk,mk,mk,mk,Macedonian,3,False
+71,Ерато,Ќулавкова Катица,mk,mk,mk,mk,Macedonian,3,False
+72,Капката оловна вода,Стојковски Глигор,mk,mk,mk,mk,Macedonian,3,False
+73,Раз-градба,Линдро Милош,mk,mk,mk,mk,Macedonian,3,False
+74,Високо вода,Стефановски Милован,mk,mk,mk,mk,Macedonian,3,False
+75,Мартинки,Ацевска Весна,mk,mk,mk,mk,Macedonian,3,False
+76,Светот мојот брат,Дирјан Лидија,mk,mk,mk,mk,Macedonian,3,False
+77,Избрани песни,Анчевски Зоран,mk,mk,mk,mk,Macedonian,3,False
+79,Коба,Даниловски Јордан,mk,mk,mk,mk,Macedonian,3,False
+80,Избрани раскази,Прокопиев Александар,mk,mk,mk,mk,Macedonian,3,False
+81,Приказни од Долна Земја,Србиновски Младен,mk,mk,mk,mk,Macedonian,3,False
+82,Волја за мисла,Џепаровски Иван,mk,mk,mk,mk,Macedonian,3,False
+83,Поле. Бојно поле?,Димовски Славе Ѓорго,mk,mk,mk,mk,Macedonian,3,False
+85,Нишан,Миневски Блаже,mk,mk,mk,mk,Macedonian,3,False
+86,Егзотична кантата,Лафазановски Ермис,mk,mk,mk,mk,Macedonian,3,False
+87,Папокот на светот,Андоновски Венко,mk,mk,mk,mk,Macedonian,3,False
+88,Идеална тежина,Димковска Лидија,mk,mk,mk,mk,Macedonian,3,False
+89,Начин на постоење,Маџиров Никола,mk,mk,mk,mk,Macedonian,3,False
+90,Разговор со Спиноза,Смилевски Гоце,mk,mk,mk,mk,Macedonian,3,False
+91,Синтакса на светлината,Тасевски Јовица,mk,mk,mk,mk,Macedonian,3,False
+93,Македонски раскази,Силјан Раде,mk,mk,mk,mk,Macedonian,3,False
+94/95,Романи за деца (I) и  (II),Јоциќ Светлана,mk,mk,mk,mk,Macedonian,3,False
+96,Современа македонска поезија за деца,Спасевски Мито,mk,mk,mk,mk,Macedonian,3,False
+97,Раскази за деца,Димовски Петре,mk,mk,mk,mk,Macedonian,3,False
+98,Парадоксот на Диоген,Арсовски Томе,mk,mk,mk,mk,Macedonian,3,False
+99,Одбрани драми,Стефановски Горан,mk,mk,mk,mk,Macedonian,3,False
+100,Одбрани драми,Плевнеш Јордан,mk,mk,mk,mk,Macedonian,3,False
+101,Современа македонска драма,Стојаноска Ана,mk,mk,mk,mk,Macedonian,3,False
+102,Кодот на македонската книжевна историја,Митрев Димитар,mk,mk,mk,mk,Macedonian,3,False
+103,По трагите на смислата и убавината: критики и огледи,Ѓурчинов Милан,mk,mk,mk,mk,Macedonian,3,False
+104,Херменевтика на новата македонска книжевност,Старделов Георги,mk,mk,mk,mk,Macedonian,3,False
+105,Македонската литературна критика,Силјан Раде,mk,mk,mk,mk,Macedonian,3,False
+106,Македонскиот есеј,Џепаровски Иван,mk,mk,mk,mk,Macedonian,3,False
+107,Mëkatet e falura,Исаку Мурат,sq,sq,sq,sq,Albanian,3,False
+108,Shqetësimi në djep,Ислами Абдилазис,sq,sq,sq,sq,Albanian,3,False
+109,Koha e dhive,Старова Луан,sq,sq,sq,sq,Albanian,3,False
+110,Hamleti me plis të zi,Шабани Ресул,sq,sq,sq,sq,Albanian,3,False
+111,Pahintikë në ëndërr,Ахмети Џабир,sq,sq,sq,sq,Albanian,3,False
+112,Klithma e ikarit,Гајтани Адем,sq,sq,sq,sq,Albanian,3,False
+113,Don Kishoti te shqiptarët,Алиу Али,sq,sq,sq,sq,Albanian,3,False
+114,Bota sillet rreth jugut,Винча Агим,sq,sq,sq,sq,Albanian,3,False
+115,Alpinisti,Баша Екрем,sq,sq,sq,sq,Albanian,3,False
+116,Alga e dalë nga deti,Сопај Нехас,sq,sq,sq,sq,Albanian,3,False
+117,Vitet e urithit,Мехмети Ким,sq,sq,sq,sq,Albanian,3,False
+118,Droja e kadiut,Златку Реџеп,sq,sq,sq,sq,Albanian,3,False
+119,Drama,Халими Скелзен,sq,sq,sq,sq,Albanian,3,False
+120,Poezi (I),Алиу  Али,sq,sq,sq,sq,Albanian,3,False
+121,Poezi (II),Алиу  Али,sq,sq,sq,sq,Albanian,3,False
+122,Tregime të zgjedhura,Зендели Халил,sq,sq,sq,sq,Albanian,3,False
+123,Dallgët e jetës,Бојку Фејзи,sq,sq,sq,sq,Albanian,3,False
+124,Paç ditën e mbarë,Бојку Фејзи,sq,sq,sq,sq,Albanian,3,False
+125,Kritika letrare,Алиу Али,sq,sq,sq,sq,Albanian,3,False
+126,Bir demet şiir,Hayber Abdulkadir,tr,tr,tr,tr,Turkish,3,False
+127,Bir tutam haikâye,Каја Фахри,tr,tr,tr,tr,Turkish,3,False
+128,Çocuklara bir demet şiir,Hayber Abdulkadir,tr,tr,tr,tr,Turkish,3,False
+129,Çocuklara bir tutam haikâye,Али Мелахат,tr,tr,tr,tr,Turkish,3,False
+130,Eleştiriler ve denemeler,Башар Сенур,tr,tr,tr,tr,Turkish,3,False
+131,Bir deste oyun,Каја Фахри,tr,tr,tr,tr,Turkish,3,False
+132,Крајните потези,Стојчевски Санде,mk,mk,mk,mk,Macedonian,3,False
+133,Век за самување,Смилевски Веле,mk,mk,mk,mk,Macedonian,3,False
+134,Огледало на вековите,Силјан Раде,mk,mk,mk,mk,Macedonian,3,False
+135,Оган во обрачи,Цветкоски Бранко,mk,mk,mk,mk,Macedonian,3,False

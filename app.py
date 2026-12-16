@@ -73,6 +73,18 @@ descriptions = {
 st.info(descriptions[method])
 
 
+# OPCIJA ZA NEPOZNATI ZBOROVI
+
+allow_unknown = st.checkbox(
+    "Дозволи пребарување со непознати зборови",
+    value=False,
+    help=(
+        "Користете ја оваа опција само ако сте сигурни "
+        "дека внесениот збор е правилен."
+    )
+)
+
+
 # PRIKAZUVANJE PREPORAKI
 
 if st.button("Пронајди препораки", type="primary"):
@@ -83,7 +95,8 @@ if st.button("Пронајди препораки", type="primary"):
 
             result = get_recommendations(
                 interests,
-                method
+                method,
+                allow_unknown=allow_unknown
             )
 
         recommendations = result.recommendations
@@ -133,7 +146,9 @@ if st.button("Пронајди препораки", type="primary"):
             if "Резултат на сличност" in display_results.columns:
 
                 display_results["Резултат на сличност"] = (
-                    display_results["Резултат на сличност"].round(4)
+                    display_results[
+                        "Резултат на сличност"
+                    ].round(4)
                 )
 
             st.dataframe(
@@ -161,8 +176,16 @@ if st.button("Пронајди препораки", type="primary"):
 
                 st.caption(
                     f"Препораките се базираат на "
-                    f"{TOP_CHUNKS_PER_BOOK} најслични "
+                    f"најмногу {TOP_CHUNKS_PER_BOOK} најслични "
                     "текстуални делови од секое дело."
+                )
+
+            if allow_unknown:
+
+                st.warning(
+                    "Овозможено е пребарување со непознати "
+                    "зборови. Релевантноста на препораките "
+                    "не е загарантирана."
                 )
 
     except RecommendationError as error:

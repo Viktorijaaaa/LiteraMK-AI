@@ -52,26 +52,37 @@ class RecommendationResult:
 
 # GLAVEN SERVIS ZA PREPORAKI
 
-def get_recommendations(interests, method):
+def get_recommendations(
+    interests,
+    method,
+    allow_unknown=False
+):
 
     # Normalizacija na vnesot
     query = interests.replace(",", " ").strip()
 
-    # Validacija
-    is_valid, message = validate_query(query)
+    # Validacija na korisnichkiot vnes
+    is_valid, message = validate_query(
+        query,
+        allow_unknown=allow_unknown
+    )
 
     if not is_valid:
+
         raise RecommendationError(message)
 
     # Izbor i podgotovka na algoritam
+
     if method == BASELINE:
 
         load_books()
+
         recommend_function = baseline_search
 
     elif method == TFIDF:
 
         load_tfidf_model()
+
         recommend_function = recommend_books
 
     elif method == SEMANTIC:
@@ -95,11 +106,14 @@ def get_recommendations(interests, method):
         )
 
     # Merenje na vremeto bez pochetno vchituvanje
+
     start = perf_counter()
 
     recommendations = recommend_function(query)
 
     response_time = perf_counter() - start
+
+    # Vrakjanje na rezultatot
 
     return RecommendationResult(
         recommendations=recommendations,

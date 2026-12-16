@@ -106,3 +106,27 @@ Project-specific results were obtained through local execution of Python scripts
 Dataset ownership, original publication sources, and redistribution permissions require further verification.
 
 AI-assisted evaluation results require independent human review.
+
+## Week 9 – Dataset Source Investigation
+
+A matching archive filename was identified on the
+Macedonian language digital resources website of MANU.
+
+https://drmj.manu.edu.mk/
+
+Archive:
+https://drmj.manu.edu.mk/wp-content/uploads/2018/01/135-toma-makedonska-knizevnost.zip
+
+Exact archive identity and redistribution permissions
+remain unverified.
+
+Original book texts remain excluded from GitHub.
+
+### Language Identification
+
+py3langid, version 0.4.0
+
+https://github.com/lorien/py3langid
+
+Used for local automated language identification
+of literary texts.

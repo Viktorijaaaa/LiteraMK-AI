@@ -257,3 +257,24 @@ Language-based filtering remains a planned improvement.
 The dataset was obtained from course resources. Its redistribution license has not been independently verified.
 
 Original book texts, processed datasets, and screenshots containing substantial book excerpts should not be publicly distributed without appropriate permission.
+
+## Week 9 – Language Identification
+
+The dataset was analyzed using py3langid version 0.4.0.
+
+Three samples of 300 words were taken from different
+positions in each literary work.
+
+| Predicted language | Books | Percentage |
+|---|---:|---:|
+| Macedonian | 98 | 79.67% |
+| Albanian | 19 | 15.45% |
+| Turkish | 6 | 4.88% |
+
+All three language predictions agreed for every book.
+
+The results are automated language predictions,
+not independently verified language labels.
+
+The dataset was kept unchanged to preserve
+comparability with previous experiments.
