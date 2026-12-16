@@ -90,3 +90,20 @@ Experimental results were collected from actual program execution.
 AI-generated suggestions and code require student review and understanding.
 
 The dataset redistribution license and exact book languages remain unverified.
+
+## Week 9 – AI-Assisted Architecture Refactoring
+
+Tool: ChatGPT
+
+Purpose: Architecture review, code organization,
+refactoring assistance and regression test preparation.
+
+Action: ChatGPT suggested the layered structure,
+provided revised code and import migration commands,
+and assisted with technical documentation.
+
+Verification: The student executed the application,
+checked all three recommendation methods, tested
+input validation and ran automated regression tests.
+
+Result: All four regression test groups passed.

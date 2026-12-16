@@ -1,0 +1,33 @@
+from pathlib import Path
+
+
+# GLAVNA PATEKA DO PROEKTOT
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+DATA_DIR = PROJECT_ROOT / "data"
+PROCESSED_DIR = DATA_DIR / "processed"
+
+
+# PATEKI DO PODATOCITE
+
+BOOKS_PATH = PROCESSED_DIR / "books.csv"
+CHUNKS_PATH = PROCESSED_DIR / "book_chunks.csv"
+EMBEDDINGS_PATH = PROCESSED_DIR / "book_embeddings.npy"
+VOCABULARY_PATH = PROCESSED_DIR / "vocabulary.csv"
+
+
+# KONFIGURACIJA NA PREPORAKITE
+
+TOP_K = 5
+
+TFIDF_MAX_FEATURES = 10000
+
+SEMANTIC_MODEL_NAME = "intfloat/multilingual-e5-small"
+EMBEDDING_DIMENSION = 384
+TOP_CHUNKS_PER_BOOK = 3
+
+
+# KONFIGURACIJA NA VALIDACIJATA
+
+MIN_KNOWN_RATIO = 0.60

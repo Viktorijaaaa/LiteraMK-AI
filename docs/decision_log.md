@@ -105,3 +105,17 @@ Language filtering will be considered after additional language verification.
 Further relevance assessment is required before selecting an overall best-performing recommendation method.
 
 Paraphrased recommendation relevance assessment has been postponed until the next development phase.
+
+## Week 9 – Architecture Refactoring
+
+Following professor feedback, the project was
+reorganized into a layered modular architecture.
+
+The main application, recommendation algorithms,
+data access, validation, preparation scripts and
+evaluation tools now have separate responsibilities.
+
+Existing algorithms and datasets were preserved.
+
+All four regression test groups passed after
+the refactoring.

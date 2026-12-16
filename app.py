@@ -1,14 +1,20 @@
+import logging
 
 import streamlit as st
-import time
-from pathlib import Path
 
-from src.recommender import recommend_books
-from src.baseline_ranked import baseline_search
-from src.input_validator import validate_query
+from src.config import TOP_CHUNKS_PER_BOOK
+
+from src.services.recommendation_service import (
+    get_recommendations,
+    RecommendationError,
+    METHODS,
+    BASELINE,
+    TFIDF,
+    SEMANTIC
+)
 
 
-# KONFIGURACIJA NA WEB APLIKACIJATA
+# KONFIGURACIJA NA APLIKACIJATA
 
 st.set_page_config(
     page_title="LiteraMK-AI",
@@ -16,16 +22,10 @@ st.set_page_config(
     layout="wide"
 )
 
-
-# FUNKCIJA ZA VCHITUVANJE NA SEMANTICHKIOT MODEL
-
-@st.cache_resource
-def load_semantic_model():
-    from src.semantic_recommender import recommend_semantic
-    return recommend_semantic
+logger = logging.getLogger(__name__)
 
 
-# NASLOV I OPIS NA APLIKACIJATA
+# NASLOV I OPIS
 
 st.title("📚 LiteraMK-AI")
 
@@ -47,200 +47,136 @@ interests = st.text_input(
 )
 
 
-# IZBOR NA METOD ZA PREPORACHUVANJE
+# IZBOR NA METOD
 
 method = st.radio(
     "Избери метод за препорачување:",
-    [
-        "Ranked Keyword Baseline",
-        "TF-IDF + Cosine Similarity",
-        "Semantic Embeddings"
-    ],
+    METHODS,
     index=1
 )
 
+descriptions = {
 
-# OBJASNUVANJE NA IZBRANIOT METOD
+    BASELINE:
+        "Препорачување според присуството на "
+        "клучните зборови во текстот.",
 
-if method == "Ranked Keyword Baseline":
+    TFIDF:
+        "Препорачување според важноста "
+        "и сличноста на зборовите.",
 
-    st.info(
-        "Препорачување литературни дела според "
-        "присуството на клучните зборови во текстот."
-    )
+    SEMANTIC:
+        "Препорачување според семантичката "
+        "и контекстуалната сличност на текстот."
+}
 
-elif method == "TF-IDF + Cosine Similarity":
-
-    st.info(
-        "Препорачување литературни дела според "
-        "важноста и сличноста на зборовите."
-    )
-
-else:
-
-    st.info(
-        "Препорачување литературни дела според "
-        "семантичката и контекстуалната сличност на текстот."
-    )
+st.info(descriptions[method])
 
 
-# KOPCHE ZA DOBIVANJE PREPORAKI
+# PRIKAZUVANJE PREPORAKI
 
 if st.button("Пронајди препораки", type="primary"):
 
-    # Normalizacija na korisnichkiot vnes
-    query = interests.replace(",", " ").strip()
+    try:
 
-    # NOVA VALIDACIJA NA KORISNICHKIOT VNES
+        with st.spinner("Се обработува вашето барање..."):
 
-    is_valid, validation_message = validate_query(query)
+            result = get_recommendations(
+                interests,
+                method
+            )
 
-    # Ako vnesot e nevaliden, ne generirame preporaki
+        recommendations = result.recommendations
 
-    if not is_valid:
+        if recommendations.empty:
 
-        st.warning(validation_message)
+            st.info("Не се пронајдени релевантни препораки.")
 
-    # Proverka dali embeddings se dostapni
+        else:
 
-    elif (
-        method == "Semantic Embeddings"
-        and not Path(
-            "data/processed/book_embeddings.npy"
-        ).exists()
-    ):
+            st.success("Успешно се генерирани препораки!")
 
-        st.warning(
-            "Семантичкиот модел сè уште не е подготвен. "
-            "Изберете друг метод."
-        )
+            col1, col2, col3 = st.columns(3)
 
-    else:
+            col1.metric(
+                "Број на препораки",
+                len(recommendations)
+            )
 
-        try:
+            col2.metric(
+                "Време на препорака",
+                f"{result.response_time:.4f} s"
+            )
 
-            with st.spinner("Се обработува вашето барање..."):
+            col3.metric(
+                "Избран метод",
+                method
+            )
 
-                # IZBOR NA SOODVETNA FUNKCIJA
+            st.caption(
+                "Времето не го вклучува почетното "
+                "вчитување на моделот."
+            )
 
-                if method == "Ranked Keyword Baseline":
+            st.subheader("Препорачани литературни дела")
 
-                    recommend_function = baseline_search
+            display_results = recommendations.rename(
+                columns={
+                    "title": "Наслов",
+                    "author": "Автор",
+                    "genre": "Жанр",
+                    "similarity_score": "Резултат на сличност",
+                    "baseline_score": "Совпаднати зборови"
+                }
+            )
 
-                elif method == "TF-IDF + Cosine Similarity":
+            if "Резултат на сличност" in display_results.columns:
 
-                    recommend_function = recommend_books
+                display_results["Резултат на сличност"] = (
+                    display_results["Резултат на сличност"].round(4)
+                )
 
-                else:
+            st.dataframe(
+                display_results,
+                hide_index=True,
+                use_container_width=True
+            )
 
-                    recommend_function = load_semantic_model()
+            if method == BASELINE:
 
-
-                # MERENJE NA VREMETO NA IZVRSHUVANJE
-
-                start = time.perf_counter()
-
-                recommendations = recommend_function(query)
-
-                end = time.perf_counter()
-
-                response_time = end - start
-
-
-            # PROVERKA NA REZULTATITE
-
-            if recommendations.empty:
-
-                st.info(
-                    "Не се пронајдени релевантни препораки."
+                st.caption(
+                    "Резултатот го покажува бројот "
+                    "на совпаднати клучни зборови."
                 )
 
             else:
 
-                st.success("Успешно се генерирани препораки!")
-
-                # PRIKAZUVANJE NA OSNOVNI REZULTATI
-
-                col1, col2, col3 = st.columns(3)
-
-                col1.metric(
-                    "Број на препораки",
-                    len(recommendations)
+                st.caption(
+                    "Повисок резултат означува поголема "
+                    "сличност. Тој не претставува "
+                    "процент на точност."
                 )
 
-                col2.metric(
-                    "Време на обработка",
-                    f"{response_time:.4f} s"
+            if method == SEMANTIC:
+
+                st.caption(
+                    f"Препораките се базираат на "
+                    f"{TOP_CHUNKS_PER_BOOK} најслични "
+                    "текстуални делови од секое дело."
                 )
 
-                col3.metric(
-                    "Избран метод",
-                    method
-                )
+    except RecommendationError as error:
 
-                st.subheader("Препорачани литературни дела")
+        st.warning(str(error))
 
-                # Preimenuvanje na kolonite na makedonski
+    except Exception:
 
-                display_results = recommendations.rename(
-                    columns={
-                        "title": "Наслов",
-                        "author": "Автор",
-                        "genre": "Жанр",
-                        "similarity_score": "Резултат на сличност",
-                        "baseline_score": "Совпаднати зборови"
-                    }
-                )
+        logger.exception("Recommendation failed")
 
-                # Zaokruzhuvanje na rezultatite
+        st.error(
+            "Настана грешка при генерирањето на препораките."
+        )
 
-                if "Резултат на сличност" in display_results.columns:
-
-                    display_results["Резултат на сличност"] = (
-                        display_results["Резултат на сличност"].round(4)
-                    )
-
-                # PRIKAZUVANJE NA TABELATA
-
-                st.dataframe(
-                    display_results,
-                    hide_index=True,
-                    use_container_width=True
-                )
-
-                # DOPOLNITELNO OBJASNUVANJE
-
-                if method == "Ranked Keyword Baseline":
-
-                    st.caption(
-                        "Резултатот го покажува бројот на "
-                        "совпаднати клучни зборови."
-                    )
-
-                else:
-
-                    st.caption(
-                        "Повисок резултат означува поголема "
-                        "сличност според избраниот модел. "
-                        "Резултатот не претставува процент на точност."
-                    )
-
-                if method == "Semantic Embeddings":
-
-                    st.caption(
-                        "Семантичките препораки се генерираат "
-                        "според трите најслични текстуални делови "
-                        "од секое литературно дело."
-                    )
-
-        except Exception:
-
-            st.error(
-                "Настана грешка при генерирањето на препораките."
-            )
-
-
-# DOPOLNITELNI INFORMACII ZA PROEKTOT
 
 st.divider()
 
